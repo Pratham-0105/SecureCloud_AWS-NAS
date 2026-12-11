@@ -1,0 +1,1472 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`admin stack 1`] = `
+{
+  "Description": "test;",
+  "Resources": {
+    "SCShortName2FDDCF16": {
+      "Properties": {
+        "Description": "Provides a short (1-12) character abbreviation for the standard.",
+        "Name": "/Solutions/SO0111/security-control/2.0.0/shortname",
+        "Type": "String",
+        "Value": "SC",
+      },
+      "Type": "AWS::SSM::Parameter",
+    },
+    "StandardVersionCB2C6951": {
+      "Properties": {
+        "Description": "This parameter controls whether the ASR step function will process findings for this version of the standard.",
+        "Name": "/Solutions/SO0111/security-control/2.0.0/status",
+        "Type": "String",
+        "Value": "enabled",
+      },
+      "Type": "AWS::SSM::Parameter",
+    },
+  },
+}
+`;
+
+exports[`member stack 1`] = `
+{
+  "Conditions": {
+    "ControlRunbooksEnableAutoScaling1ConditionD5DF4981": {
+      "Fn::Equals": [
+        {
+          "Ref": "ControlRunbooksEnableAutoScaling1851AF8B0",
+        },
+        "Available",
+      ],
+    },
+    "ControlRunbooksEnableCloudTrail5Condition17B6B536": {
+      "Fn::Equals": [
+        {
+          "Ref": "ControlRunbooksEnableCloudTrail52CBFD019",
+        },
+        "Available",
+      ],
+    },
+    "ControlRunbooksEnableConfig1Condition8CEB8627": {
+      "Fn::Equals": [
+        {
+          "Ref": "ControlRunbooksEnableConfig19F6E6FE3",
+        },
+        "Available",
+      ],
+    },
+  },
+  "Description": "test;",
+  "Parameters": {
+    "ControlRunbooksEnableAutoScaling1851AF8B0": {
+      "AllowedValues": [
+        "Available",
+        "NOT Available",
+      ],
+      "Default": "Available",
+      "Description": "Enable/disable availability of remediation for pci-dss version 3.2.1 Control AutoScaling.1 in Security Hub Console Custom Actions. If NOT Available the remediation cannot be triggered from the Security Hub console in the Security Hub Admin account.",
+      "Type": "String",
+    },
+    "ControlRunbooksEnableCloudTrail52CBFD019": {
+      "AllowedValues": [
+        "Available",
+        "NOT Available",
+      ],
+      "Default": "Available",
+      "Description": "Enable/disable availability of remediation for pci-dss version 3.2.1 Control CloudTrail.5 in Security Hub Console Custom Actions. If NOT Available the remediation cannot be triggered from the Security Hub console in the Security Hub Admin account.",
+      "Type": "String",
+    },
+    "ControlRunbooksEnableConfig19F6E6FE3": {
+      "AllowedValues": [
+        "Available",
+        "NOT Available",
+      ],
+      "Default": "Available",
+      "Description": "Enable/disable availability of remediation for pci-dss version 3.2.1 Control Config.1 in Security Hub Console Custom Actions. If NOT Available the remediation cannot be triggered from the Security Hub console in the Security Hub Admin account.",
+      "Type": "String",
+    },
+    "Namespace": {
+      "AllowedPattern": "(?!(^xn--|^sthree-|^sthree-configurator|^amzn-s3-demo-|.+-s3alias|.+--ol-s3|.+.mrap|.+--x-s3$))^[a-z0-9][a-z0-9-]{1,7}[a-z0-9]$",
+      "ConstraintDescription": "The Namespace parameter must follow naming restrictions for S3 buckets and have a minimum length of 3 and a maximum length of 9. https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html",
+      "Description": "Choose a unique namespace to be added as a suffix to remediation IAM role names. The same namespace should be used in the Member Roles and Member stacks. This string should be unique for each solution deployment, but does not need to be changed during stack updates.",
+      "MaxLength": 9,
+      "MinLength": 3,
+      "Type": "String",
+    },
+    "SecHubAdminAccount": {
+      "AllowedPattern": "^\\d{12}$",
+      "Description": "Admin account number",
+      "Type": "String",
+    },
+    "WaitProviderServiceToken": {
+      "Type": "String",
+    },
+  },
+  "Resources": {
+    "ControlRunbooksAutoScaling1BA109277": {
+      "Condition": "ControlRunbooksEnableAutoScaling1ConditionD5DF4981",
+      "DependsOn": [
+        "CreateWait0",
+      ],
+      "Properties": {
+        "Content": {
+          "assumeRole": "{{ AutomationAssumeRole }}",
+          "description": "### Document Name - ASR-AFSBP_1.0.0_AutoScaling.1
+
+## What does this document do?
+This document enables ELB healthcheck on a given AutoScaling Group using the [UpdateAutoScalingGroup] API.
+
+## Input Parameters
+* Finding: (Required) Security Hub finding details JSON
+* HealthCheckGracePeriod: (Optional) Health check grace period when ELB health check is Enabled
+Default: 30 seconds
+* AutomationAssumeRole: (Required) The ARN of the role that allows Automation to perform the actions on your behalf.
+
+## Output Parameters
+* Remediation.Output
+
+## Documentation Links
+* [AWS FSBP AutoScaling.1](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-standards-fsbp-controls.html#fsbp-autoscaling-1)
+",
+          "mainSteps": [
+            {
+              "action": "aws:executeScript",
+              "inputs": {
+                "Handler": "parse_event",
+                "InputPayload": {
+                  "Finding": "{{ Finding }}",
+                  "expected_control_id": [
+                    "AutoScaling.1",
+                  ],
+                  "parse_id_pattern": "^arn:(?:aws|aws-cn|aws-us-gov):autoscaling:(?:[a-z]{2}(?:-gov)?-[a-z]+-\\d):\\d{12}:autoScalingGroup:(?:[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}):autoScalingGroupName/(.{1,255})$",
+                },
+                "Runtime": "python3.11",
+                "Script": "import json
+import re
+from typing import Any
+import boto3
+from botocore.config import Config
+ARN_PARTITIONS = frozenset(("aws", "aws-cn", "aws-us-gov"))
+AWS_REGION_PATTERN = re.compile(r"[a-z]{2}(?:-gov)?-[a-z]+-\\d")
+AWS_SERVICE_PATTERN = re.compile(r"[a-z][a-z0-9-]*")
+def connect_to_config(boto_config):
+    return boto3.client("config", config=boto_config)
+def connect_to_ssm(boto_config):
+    return boto3.client("ssm", config=boto_config)
+def get_solution_id():
+    return "SO0111"
+def get_solution_version():
+    ssm = connect_to_ssm(
+        Config(
+            retries={"mode": "standard"},
+            user_agent_extra=f"AwsSolution/{get_solution_id()}/unknown",
+        )
+    )
+    solution_version = "unknown"
+    try:
+        ssm_parm_value = ssm.get_parameter(
+            Name=f"/Solutions/{get_solution_id()}/member-version"
+        )["Parameter"].get("Value", "unknown")
+        solution_version = ssm_parm_value
+    except Exception as e:
+        print(e)
+        print("ERROR getting solution version")
+    return solution_version
+def get_shortname(long_name):
+    short_name = {
+        "aws-foundational-security-best-practices": "AFSBP",
+        "cis-aws-foundations-benchmark": "CIS",
+        "pci-dss": "PCI",
+        "security-control": "SC",
+    }
+    return short_name.get(long_name, None)
+def get_config_rule(rule_name):
+    boto_config = Config(
+        retries={"mode": "standard"},
+        user_agent_extra=f"AwsSolution/{get_solution_id()}/{get_solution_version()}",
+    )
+    config_rule = None
+    try:
+        configsvc = connect_to_config(boto_config)
+        config_rule = configsvc.describe_config_rules(ConfigRuleNames=[rule_name]).get(
+            "ConfigRules", []
+        )[0]
+    except Exception as e:
+        print(e)
+        exit(f"ERROR getting config rule {rule_name}")
+    return config_rule
+class FindingEvent:
+    product_arn: str | None
+    def _get_resource_id(self, parse_id_pattern, resource_index):
+        identifier_raw = self.finding_json["Resources"][0]["Id"]
+        self.resource_id = identifier_raw
+        self.resource_id_matches = []
+        if parse_id_pattern:
+            identifier_match = re.match(parse_id_pattern, identifier_raw)
+            if identifier_match:
+                for group in range(1, len(identifier_match.groups()) + 1):
+                    self.resource_id_matches.append(identifier_match.group(group))
+                self.resource_id = identifier_match.group(resource_index)
+            else:
+                exit(f"ERROR: Invalid resource Id {identifier_raw}")
+    def _get_sc_check(self):
+        match_finding_id = re.match(
+            r"^arn:(?:aws|aws-cn|aws-us-gov):securityhub:(?:[a-z]{2}(?:-gov)?-[a-z]+-\\d):\\d{12}:"
+            + "security-control/(.*)/finding/(?i:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$",
+            self.finding_json["Id"],
+        )
+        if match_finding_id:
+            self.standard_id = get_shortname("security-control")
+            self.control_id = match_finding_id.group(1)
+        return match_finding_id
+    def _get_standard_info(self):
+        match_finding_id = re.match(
+            r"^arn:(?:aws|aws-cn|aws-us-gov):securityhub:(?:[a-z]{2}(?:-gov)?-[a-z]+-\\d):\\d{12}:"
+            + r"subscription/(.*?)/v/(\\d+\\.\\d+\\.\\d+)/(.*)/finding/(?i:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$",
+            self.finding_json["Id"],
+        )
+        if match_finding_id:
+            self.standard_id = get_shortname(match_finding_id.group(1))
+            self.standard_version = match_finding_id.group(2)
+            self.control_id = match_finding_id.group(3)
+        else:
+            match_sc_finding_id = self._get_sc_check()
+            if not match_sc_finding_id:
+                self.valid_finding = False
+                self.invalid_finding_reason = (
+                    f'Finding Id is invalid: {self.finding_json["Id"]}'
+                )
+    def _fetch_aws_config_rule(self) -> tuple[str | None, dict[str, Any]]:
+        product_fields = self.finding_json.get("ProductFields", {})
+        if (
+            product_fields.get("RelatedAWSResources:0/type")
+            != "AWS::Config::ConfigRule"
+        ):
+            return None, {}
+        rule_name = product_fields.get("RelatedAWSResources:0/name")
+        if not rule_name:
+            return None, {}
+        return rule_name, get_config_rule(rule_name)
+    def _get_region_from_resource_id(self) -> None:
+        resource = self.finding_json["Resources"][0]
+        arn_parts = resource["Id"].split(":", 5)
+        if len(arn_parts) == 6:
+            arn_label, partition, service, region, _, _ = arn_parts
+            if (
+                arn_label == "arn"
+                and partition in ARN_PARTITIONS
+                and AWS_SERVICE_PATTERN.fullmatch(service) is not None
+                and AWS_REGION_PATTERN.fullmatch(region) is not None
+            ):
+                self.resource_region = region
+                return
+        self.resource_region = resource["Region"]
+    def _resolve_product_arn(self) -> None:
+        if not self.valid_finding:
+            return
+        pa_pattern = r"^arn:(?:aws|aws-cn|aws-us-gov):securityhub:[a-z]{2}(?:-gov)?-[a-z]+-\\d::(?:product|productv2)/aws/securityhub$"
+        if re.match(pa_pattern, self.product_arn or ""):
+            return
+        id_match = re.match(
+            r"^arn:(aws|aws-cn|aws-us-gov):securityhub:([a-z]{2}(?:-gov)?-[a-z]+-\\d):",
+            self.finding_id or "",
+        )
+        if not self.product_arn and id_match:
+            self.product_arn = f"arn:{id_match.group(1)}:securityhub:{id_match.group(2)}::product/aws/securityhub"
+            self.finding_json["ProductArn"] = self.product_arn
+            return
+        self.valid_finding = False
+        self.invalid_finding_reason = f"ProductArn is invalid: {self.product_arn}"
+    def __init__(
+        self,
+        finding_json: dict[str, Any],
+        parse_id_pattern: str,
+        expected_control_id: list[str],
+        resource_index: int,
+    ) -> None:
+        self.valid_finding = True
+        self.resource_region = None
+        self.control_id = None
+        self.aws_config_rule_id: str | None = None
+        self.aws_config_rule: dict[str, Any] = {}
+        self.input_params = {}
+        self.finding_json: Any = dict(finding_json)
+        self._get_resource_id(parse_id_pattern, resource_index)
+        self._get_standard_info()
+        self.account_id = self.finding_json.get("AwsAccountId", None)
+        if not re.match(r"^\\d{12}$", self.account_id or "") and self.valid_finding:
+            self.valid_finding = False
+            self.invalid_finding_reason = f"AwsAccountId is invalid: {self.account_id}"
+        self.finding_id = self.finding_json.get("Id", None)
+        self.product_arn = self.finding_json.get("ProductArn", None)
+        self._resolve_product_arn()
+        self.details = self.finding_json["Resources"][0].get("Details", {})
+        self.testmode = bool("testmode" in self.finding_json)
+        self.resource = self.finding_json["Resources"][0]
+        self._get_region_from_resource_id()
+        self.aws_config_rule_id, self.aws_config_rule = self._fetch_aws_config_rule()
+        if "InputParameters" in self.aws_config_rule:
+            self.input_params = json.loads(self.aws_config_rule["InputParameters"])
+        self.affected_object = {
+            "Type": self.resource["Type"],
+            "Id": self.resource_id,
+            "OutputKey": "Remediation.Output",
+        }
+        if not self.control_id:
+            if self.valid_finding:
+                self.valid_finding = False
+                self.invalid_finding_reason = f'Finding Id is invalid: {self.finding_json["Id"]} - missing Control Id'
+        elif self.control_id not in expected_control_id and self.valid_finding:
+            self.valid_finding = False
+            self.invalid_finding_reason = f"Control Id from input ({self.control_id}) does not match {str(expected_control_id)}"
+        if not self.resource_id and self.valid_finding:
+            self.valid_finding = False
+            self.invalid_finding_reason = (
+                "Resource Id is missing from the finding json Resources (Id)"
+            )
+        if not self.valid_finding:
+            msg = f"ERROR: {self.invalid_finding_reason}"
+            exit(msg)
+    def __str__(self):
+        return json.dumps(self.__dict__)
+def parse_event(event, _):
+    finding_event = FindingEvent(
+        event["Finding"],
+        event["parse_id_pattern"],
+        event["expected_control_id"],
+        event.get("resource_index", 1),
+    )
+    if not finding_event.valid_finding:
+        exit("ERROR: Finding is not valid")
+    return {
+        "account_id": finding_event.account_id,
+        "resource_id": finding_event.resource_id,
+        "finding_id": finding_event.finding_id,
+        "control_id": finding_event.control_id,
+        "product_arn": finding_event.product_arn,
+        "object": finding_event.affected_object,
+        "matches": finding_event.resource_id_matches,
+        "details": finding_event.details,
+        "testmode": finding_event.testmode,
+        "resource": finding_event.resource,
+        "resource_region": finding_event.resource_region,
+        "finding": finding_event.finding_json,
+        "aws_config_rule": finding_event.aws_config_rule,
+        "input_params": finding_event.input_params,
+    }",
+              },
+              "name": "ParseInput",
+              "outputs": [
+                {
+                  "Name": "FindingId",
+                  "Selector": "$.Payload.finding_id",
+                  "Type": "String",
+                },
+                {
+                  "Name": "ProductArn",
+                  "Selector": "$.Payload.product_arn",
+                  "Type": "String",
+                },
+                {
+                  "Name": "AffectedObject",
+                  "Selector": "$.Payload.object",
+                  "Type": "StringMap",
+                },
+                {
+                  "Name": "InputParams",
+                  "Selector": "$.Payload.input_params",
+                  "Type": "StringMap",
+                },
+                {
+                  "Name": "AutoScalingGroupName",
+                  "Selector": "$.Payload.resource_id",
+                  "Type": "String",
+                },
+                {
+                  "Name": "RemediationAccount",
+                  "Selector": "$.Payload.account_id",
+                  "Type": "String",
+                },
+                {
+                  "Name": "RemediationRegion",
+                  "Selector": "$.Payload.resource_region",
+                  "Type": "String",
+                },
+              ],
+            },
+            {
+              "action": "aws:executeAutomation",
+              "inputs": {
+                "DocumentName": "ASR-EnableAutoScalingGroupELBHealthCheck",
+                "RuntimeParameters": {
+                  "AutoScalingGroupName": "{{ ParseInput.AutoScalingGroupName }}",
+                  "AutomationAssumeRole": "arn:{{ global:AWS_PARTITION }}:iam::{{ global:ACCOUNT_ID }}:role/{{ RemediationRoleName }}",
+                },
+                "TargetLocations": [
+                  {
+                    "Accounts": [
+                      "{{ ParseInput.RemediationAccount }}",
+                    ],
+                    "ExecutionRoleName": "{{ RemediationRoleName }}",
+                    "Regions": [
+                      "{{ ParseInput.RemediationRegion }}",
+                    ],
+                  },
+                ],
+              },
+              "name": "Remediation",
+              "onFailure": "step:GetRemediationDetails",
+            },
+            {
+              "action": "aws:executeAwsApi",
+              "inputs": {
+                "Api": "BatchUpdateFindings",
+                "FindingIdentifiers": [
+                  {
+                    "Id": "{{ ParseInput.FindingId }}",
+                    "ProductArn": "{{ ParseInput.ProductArn }}",
+                  },
+                ],
+                "Note": {
+                  "Text": "ASG health check type updated to ELB",
+                  "UpdatedBy": "ASR-PCI_3.2.1_AutoScaling.1",
+                },
+                "Service": "securityhub",
+                "Workflow": {
+                  "Status": "RESOLVED",
+                },
+              },
+              "name": "UpdateFinding",
+            },
+            {
+              "action": "aws:executeScript",
+              "inputs": {
+                "Handler": "get_remediation_details",
+                "InputPayload": {
+                  "execution_id": "{{ Remediation.ExecutionId }}",
+                  "target_region": "{{ ParseInput.RemediationRegion }}",
+                },
+                "Runtime": "python3.11",
+                "Script": "import json
+import re
+import boto3
+def is_wrapper(execution):
+    steps = execution.get("StepExecutions", [])
+    if len(steps) != 1:
+        return False
+    step = steps[0]
+    return step.get("Action") == "aws:executeAutomation" and bool(
+        re.match(r"^\\d+_[\\w-]+$", step.get("StepName", ""))
+    )
+def get_child_id(execution):
+    steps = execution.get("StepExecutions", [])
+    return steps[0].get("Outputs", {}).get("ExecutionId", [None])[0] if steps else None
+def get_remediation_details(event, _):
+    execution_id, region = event["execution_id"], event.get("target_region")
+    client = boto3.client("ssm", region_name=region) if region else boto3.client("ssm")
+    execution = client.get_automation_execution(AutomationExecutionId=execution_id).get(
+        "AutomationExecution", {}
+    )
+    if is_wrapper(execution):
+        child_id = get_child_id(execution)
+        if child_id:
+            execution = client.get_automation_execution(
+                AutomationExecutionId=child_id
+            ).get("AutomationExecution", {})
+    return {
+        "outputs": json.dumps(execution.get("Outputs", {})),
+        "failure_message": execution.get("FailureMessage", ""),
+    }",
+              },
+              "isEnd": true,
+              "name": "GetRemediationDetails",
+              "outputs": [
+                {
+                  "Name": "Output",
+                  "Selector": "$.Payload.outputs",
+                  "Type": "String",
+                },
+                {
+                  "Name": "FailureMessage",
+                  "Selector": "$.Payload.failure_message",
+                  "Type": "String",
+                },
+              ],
+            },
+          ],
+          "outputs": [
+            "Remediation.Output",
+            "ParseInput.AffectedObject",
+            "GetRemediationDetails.Output",
+            "GetRemediationDetails.FailureMessage",
+          ],
+          "parameters": {
+            "AutomationAssumeRole": {
+              "allowedPattern": "^arn:(?:aws|aws-us-gov|aws-cn):iam::\\d{12}:role\\/[\\w+=,.@-]+$",
+              "description": "(Required) The ARN of the role that allows Automation to perform the actions on your behalf.",
+              "type": "String",
+            },
+            "Finding": {
+              "description": "The input from the Orchestrator Step function for the AutoScaling.1 finding",
+              "type": "StringMap",
+            },
+            "RemediationRoleName": {
+              "allowedPattern": "^[\\w+=,.@-]+$",
+              "default": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "SO0111-EnableAutoScalingGroupELBHealthCheck-",
+                    {
+                      "Ref": "Namespace",
+                    },
+                  ],
+                ],
+              },
+              "type": "String",
+            },
+          },
+          "schemaVersion": "0.3",
+        },
+        "DocumentFormat": "YAML",
+        "DocumentType": "Automation",
+        "Name": "ASR-PCI_3.2.1_AutoScaling.1",
+        "Tags": [
+          {
+            "Key": "CdkGenerated",
+            "Value": "true",
+          },
+        ],
+        "UpdateMethod": "NewVersion",
+      },
+      "Type": "AWS::SSM::Document",
+    },
+    "ControlRunbooksCloudTrail54F5ED8E4": {
+      "Condition": "ControlRunbooksEnableCloudTrail5Condition17B6B536",
+      "DependsOn": [
+        "CreateWait0",
+      ],
+      "Properties": {
+        "Content": {
+          "assumeRole": "{{ AutomationAssumeRole }}",
+          "description": "### Document Name - ASR-AFSBP_1.0.0_CloudTrail.5
+
+## What does this document do?
+This document configures CloudTrail to log to CloudWatch Logs.
+
+## Input Parameters
+* Finding: (Required) Security Hub finding details JSON
+* AutomationAssumeRole: (Required) The ARN of the role that allows Automation to perform the actions on your behalf.
+
+## Output Parameters
+* Remediation.Output - Remediation results
+
+## Documentation Links
+* [AWS FSBP v1.0.0 CloudTrail.5](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-standards-fsbp-controls.html#fsbp-cloudtrail-5)
+",
+          "mainSteps": [
+            {
+              "action": "aws:executeScript",
+              "inputs": {
+                "Handler": "parse_event",
+                "InputPayload": {
+                  "Finding": "{{ Finding }}",
+                  "expected_control_id": [
+                    "CloudTrail.5",
+                  ],
+                  "parse_id_pattern": "^arn:(?:aws|aws-cn|aws-us-gov):cloudtrail:(?:[a-z]{2}(?:-gov)?-[a-z]+-\\d):\\d{12}:trail\\/([A-Za-z0-9._-]{3,128})$",
+                },
+                "Runtime": "python3.11",
+                "Script": "import json
+import re
+from typing import Any
+import boto3
+from botocore.config import Config
+ARN_PARTITIONS = frozenset(("aws", "aws-cn", "aws-us-gov"))
+AWS_REGION_PATTERN = re.compile(r"[a-z]{2}(?:-gov)?-[a-z]+-\\d")
+AWS_SERVICE_PATTERN = re.compile(r"[a-z][a-z0-9-]*")
+def connect_to_config(boto_config):
+    return boto3.client("config", config=boto_config)
+def connect_to_ssm(boto_config):
+    return boto3.client("ssm", config=boto_config)
+def get_solution_id():
+    return "SO0111"
+def get_solution_version():
+    ssm = connect_to_ssm(
+        Config(
+            retries={"mode": "standard"},
+            user_agent_extra=f"AwsSolution/{get_solution_id()}/unknown",
+        )
+    )
+    solution_version = "unknown"
+    try:
+        ssm_parm_value = ssm.get_parameter(
+            Name=f"/Solutions/{get_solution_id()}/member-version"
+        )["Parameter"].get("Value", "unknown")
+        solution_version = ssm_parm_value
+    except Exception as e:
+        print(e)
+        print("ERROR getting solution version")
+    return solution_version
+def get_shortname(long_name):
+    short_name = {
+        "aws-foundational-security-best-practices": "AFSBP",
+        "cis-aws-foundations-benchmark": "CIS",
+        "pci-dss": "PCI",
+        "security-control": "SC",
+    }
+    return short_name.get(long_name, None)
+def get_config_rule(rule_name):
+    boto_config = Config(
+        retries={"mode": "standard"},
+        user_agent_extra=f"AwsSolution/{get_solution_id()}/{get_solution_version()}",
+    )
+    config_rule = None
+    try:
+        configsvc = connect_to_config(boto_config)
+        config_rule = configsvc.describe_config_rules(ConfigRuleNames=[rule_name]).get(
+            "ConfigRules", []
+        )[0]
+    except Exception as e:
+        print(e)
+        exit(f"ERROR getting config rule {rule_name}")
+    return config_rule
+class FindingEvent:
+    product_arn: str | None
+    def _get_resource_id(self, parse_id_pattern, resource_index):
+        identifier_raw = self.finding_json["Resources"][0]["Id"]
+        self.resource_id = identifier_raw
+        self.resource_id_matches = []
+        if parse_id_pattern:
+            identifier_match = re.match(parse_id_pattern, identifier_raw)
+            if identifier_match:
+                for group in range(1, len(identifier_match.groups()) + 1):
+                    self.resource_id_matches.append(identifier_match.group(group))
+                self.resource_id = identifier_match.group(resource_index)
+            else:
+                exit(f"ERROR: Invalid resource Id {identifier_raw}")
+    def _get_sc_check(self):
+        match_finding_id = re.match(
+            r"^arn:(?:aws|aws-cn|aws-us-gov):securityhub:(?:[a-z]{2}(?:-gov)?-[a-z]+-\\d):\\d{12}:"
+            + "security-control/(.*)/finding/(?i:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$",
+            self.finding_json["Id"],
+        )
+        if match_finding_id:
+            self.standard_id = get_shortname("security-control")
+            self.control_id = match_finding_id.group(1)
+        return match_finding_id
+    def _get_standard_info(self):
+        match_finding_id = re.match(
+            r"^arn:(?:aws|aws-cn|aws-us-gov):securityhub:(?:[a-z]{2}(?:-gov)?-[a-z]+-\\d):\\d{12}:"
+            + r"subscription/(.*?)/v/(\\d+\\.\\d+\\.\\d+)/(.*)/finding/(?i:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$",
+            self.finding_json["Id"],
+        )
+        if match_finding_id:
+            self.standard_id = get_shortname(match_finding_id.group(1))
+            self.standard_version = match_finding_id.group(2)
+            self.control_id = match_finding_id.group(3)
+        else:
+            match_sc_finding_id = self._get_sc_check()
+            if not match_sc_finding_id:
+                self.valid_finding = False
+                self.invalid_finding_reason = (
+                    f'Finding Id is invalid: {self.finding_json["Id"]}'
+                )
+    def _fetch_aws_config_rule(self) -> tuple[str | None, dict[str, Any]]:
+        product_fields = self.finding_json.get("ProductFields", {})
+        if (
+            product_fields.get("RelatedAWSResources:0/type")
+            != "AWS::Config::ConfigRule"
+        ):
+            return None, {}
+        rule_name = product_fields.get("RelatedAWSResources:0/name")
+        if not rule_name:
+            return None, {}
+        return rule_name, get_config_rule(rule_name)
+    def _get_region_from_resource_id(self) -> None:
+        resource = self.finding_json["Resources"][0]
+        arn_parts = resource["Id"].split(":", 5)
+        if len(arn_parts) == 6:
+            arn_label, partition, service, region, _, _ = arn_parts
+            if (
+                arn_label == "arn"
+                and partition in ARN_PARTITIONS
+                and AWS_SERVICE_PATTERN.fullmatch(service) is not None
+                and AWS_REGION_PATTERN.fullmatch(region) is not None
+            ):
+                self.resource_region = region
+                return
+        self.resource_region = resource["Region"]
+    def _resolve_product_arn(self) -> None:
+        if not self.valid_finding:
+            return
+        pa_pattern = r"^arn:(?:aws|aws-cn|aws-us-gov):securityhub:[a-z]{2}(?:-gov)?-[a-z]+-\\d::(?:product|productv2)/aws/securityhub$"
+        if re.match(pa_pattern, self.product_arn or ""):
+            return
+        id_match = re.match(
+            r"^arn:(aws|aws-cn|aws-us-gov):securityhub:([a-z]{2}(?:-gov)?-[a-z]+-\\d):",
+            self.finding_id or "",
+        )
+        if not self.product_arn and id_match:
+            self.product_arn = f"arn:{id_match.group(1)}:securityhub:{id_match.group(2)}::product/aws/securityhub"
+            self.finding_json["ProductArn"] = self.product_arn
+            return
+        self.valid_finding = False
+        self.invalid_finding_reason = f"ProductArn is invalid: {self.product_arn}"
+    def __init__(
+        self,
+        finding_json: dict[str, Any],
+        parse_id_pattern: str,
+        expected_control_id: list[str],
+        resource_index: int,
+    ) -> None:
+        self.valid_finding = True
+        self.resource_region = None
+        self.control_id = None
+        self.aws_config_rule_id: str | None = None
+        self.aws_config_rule: dict[str, Any] = {}
+        self.input_params = {}
+        self.finding_json: Any = dict(finding_json)
+        self._get_resource_id(parse_id_pattern, resource_index)
+        self._get_standard_info()
+        self.account_id = self.finding_json.get("AwsAccountId", None)
+        if not re.match(r"^\\d{12}$", self.account_id or "") and self.valid_finding:
+            self.valid_finding = False
+            self.invalid_finding_reason = f"AwsAccountId is invalid: {self.account_id}"
+        self.finding_id = self.finding_json.get("Id", None)
+        self.product_arn = self.finding_json.get("ProductArn", None)
+        self._resolve_product_arn()
+        self.details = self.finding_json["Resources"][0].get("Details", {})
+        self.testmode = bool("testmode" in self.finding_json)
+        self.resource = self.finding_json["Resources"][0]
+        self._get_region_from_resource_id()
+        self.aws_config_rule_id, self.aws_config_rule = self._fetch_aws_config_rule()
+        if "InputParameters" in self.aws_config_rule:
+            self.input_params = json.loads(self.aws_config_rule["InputParameters"])
+        self.affected_object = {
+            "Type": self.resource["Type"],
+            "Id": self.resource_id,
+            "OutputKey": "Remediation.Output",
+        }
+        if not self.control_id:
+            if self.valid_finding:
+                self.valid_finding = False
+                self.invalid_finding_reason = f'Finding Id is invalid: {self.finding_json["Id"]} - missing Control Id'
+        elif self.control_id not in expected_control_id and self.valid_finding:
+            self.valid_finding = False
+            self.invalid_finding_reason = f"Control Id from input ({self.control_id}) does not match {str(expected_control_id)}"
+        if not self.resource_id and self.valid_finding:
+            self.valid_finding = False
+            self.invalid_finding_reason = (
+                "Resource Id is missing from the finding json Resources (Id)"
+            )
+        if not self.valid_finding:
+            msg = f"ERROR: {self.invalid_finding_reason}"
+            exit(msg)
+    def __str__(self):
+        return json.dumps(self.__dict__)
+def parse_event(event, _):
+    finding_event = FindingEvent(
+        event["Finding"],
+        event["parse_id_pattern"],
+        event["expected_control_id"],
+        event.get("resource_index", 1),
+    )
+    if not finding_event.valid_finding:
+        exit("ERROR: Finding is not valid")
+    return {
+        "account_id": finding_event.account_id,
+        "resource_id": finding_event.resource_id,
+        "finding_id": finding_event.finding_id,
+        "control_id": finding_event.control_id,
+        "product_arn": finding_event.product_arn,
+        "object": finding_event.affected_object,
+        "matches": finding_event.resource_id_matches,
+        "details": finding_event.details,
+        "testmode": finding_event.testmode,
+        "resource": finding_event.resource,
+        "resource_region": finding_event.resource_region,
+        "finding": finding_event.finding_json,
+        "aws_config_rule": finding_event.aws_config_rule,
+        "input_params": finding_event.input_params,
+    }",
+              },
+              "name": "ParseInput",
+              "outputs": [
+                {
+                  "Name": "FindingId",
+                  "Selector": "$.Payload.finding_id",
+                  "Type": "String",
+                },
+                {
+                  "Name": "ProductArn",
+                  "Selector": "$.Payload.product_arn",
+                  "Type": "String",
+                },
+                {
+                  "Name": "AffectedObject",
+                  "Selector": "$.Payload.object",
+                  "Type": "StringMap",
+                },
+                {
+                  "Name": "InputParams",
+                  "Selector": "$.Payload.input_params",
+                  "Type": "StringMap",
+                },
+                {
+                  "Name": "TrailName",
+                  "Selector": "$.Payload.resource_id",
+                  "Type": "String",
+                },
+                {
+                  "Name": "RemediationAccount",
+                  "Selector": "$.Payload.account_id",
+                  "Type": "String",
+                },
+                {
+                  "Name": "RemediationRegion",
+                  "Selector": "$.Payload.resource_region",
+                  "Type": "String",
+                },
+              ],
+            },
+            {
+              "action": "aws:executeAutomation",
+              "inputs": {
+                "DocumentName": "ASR-EnableCloudTrailToCloudWatchLogging",
+                "RuntimeParameters": {
+                  "AutomationAssumeRole": "arn:{{ global:AWS_PARTITION }}:iam::{{ global:ACCOUNT_ID }}:role/{{ RemediationRoleName }}",
+                  "CloudWatchLogsRole": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "arn:{{ global:AWS_PARTITION }}:iam::{{ global:ACCOUNT_ID }}:role/SO0111-CloudTrailToCloudWatchLogs-",
+                        {
+                          "Ref": "Namespace",
+                        },
+                      ],
+                    ],
+                  },
+                  "LogGroupName": "CloudTrail/{{ ParseInput.TrailName }}",
+                  "TrailName": "{{ ParseInput.TrailName }}",
+                },
+                "TargetLocations": [
+                  {
+                    "Accounts": [
+                      "{{ ParseInput.RemediationAccount }}",
+                    ],
+                    "ExecutionRoleName": "{{ RemediationRoleName }}",
+                    "Regions": [
+                      "{{ ParseInput.RemediationRegion }}",
+                    ],
+                  },
+                ],
+              },
+              "name": "Remediation",
+              "onFailure": "step:GetRemediationDetails",
+            },
+            {
+              "action": "aws:executeAwsApi",
+              "inputs": {
+                "Api": "BatchUpdateFindings",
+                "FindingIdentifiers": [
+                  {
+                    "Id": "{{ ParseInput.FindingId }}",
+                    "ProductArn": "{{ ParseInput.ProductArn }}",
+                  },
+                ],
+                "Note": {
+                  "Text": "Configured CloudTrail logging to CloudWatch Logs Group CloudTrail/{{ ParseInput.TrailName }}",
+                  "UpdatedBy": "ASR-PCI_3.2.1_CloudTrail.5",
+                },
+                "Service": "securityhub",
+                "Workflow": {
+                  "Status": "RESOLVED",
+                },
+              },
+              "name": "UpdateFinding",
+            },
+            {
+              "action": "aws:executeScript",
+              "inputs": {
+                "Handler": "get_remediation_details",
+                "InputPayload": {
+                  "execution_id": "{{ Remediation.ExecutionId }}",
+                  "target_region": "{{ ParseInput.RemediationRegion }}",
+                },
+                "Runtime": "python3.11",
+                "Script": "import json
+import re
+import boto3
+def is_wrapper(execution):
+    steps = execution.get("StepExecutions", [])
+    if len(steps) != 1:
+        return False
+    step = steps[0]
+    return step.get("Action") == "aws:executeAutomation" and bool(
+        re.match(r"^\\d+_[\\w-]+$", step.get("StepName", ""))
+    )
+def get_child_id(execution):
+    steps = execution.get("StepExecutions", [])
+    return steps[0].get("Outputs", {}).get("ExecutionId", [None])[0] if steps else None
+def get_remediation_details(event, _):
+    execution_id, region = event["execution_id"], event.get("target_region")
+    client = boto3.client("ssm", region_name=region) if region else boto3.client("ssm")
+    execution = client.get_automation_execution(AutomationExecutionId=execution_id).get(
+        "AutomationExecution", {}
+    )
+    if is_wrapper(execution):
+        child_id = get_child_id(execution)
+        if child_id:
+            execution = client.get_automation_execution(
+                AutomationExecutionId=child_id
+            ).get("AutomationExecution", {})
+    return {
+        "outputs": json.dumps(execution.get("Outputs", {})),
+        "failure_message": execution.get("FailureMessage", ""),
+    }",
+              },
+              "isEnd": true,
+              "name": "GetRemediationDetails",
+              "outputs": [
+                {
+                  "Name": "Output",
+                  "Selector": "$.Payload.outputs",
+                  "Type": "String",
+                },
+                {
+                  "Name": "FailureMessage",
+                  "Selector": "$.Payload.failure_message",
+                  "Type": "String",
+                },
+              ],
+            },
+          ],
+          "outputs": [
+            "Remediation.Output",
+            "ParseInput.AffectedObject",
+            "GetRemediationDetails.Output",
+            "GetRemediationDetails.FailureMessage",
+          ],
+          "parameters": {
+            "AutomationAssumeRole": {
+              "allowedPattern": "^arn:(?:aws|aws-us-gov|aws-cn):iam::\\d{12}:role\\/[\\w+=,.@-]+$",
+              "description": "(Required) The ARN of the role that allows Automation to perform the actions on your behalf.",
+              "type": "String",
+            },
+            "Finding": {
+              "description": "The input from the Orchestrator Step function for the CloudTrail.5 finding",
+              "type": "StringMap",
+            },
+            "RemediationRoleName": {
+              "allowedPattern": "^[\\w+=,.@-]+$",
+              "default": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "SO0111-EnableCloudTrailToCloudWatchLogging-",
+                    {
+                      "Ref": "Namespace",
+                    },
+                  ],
+                ],
+              },
+              "type": "String",
+            },
+          },
+          "schemaVersion": "0.3",
+        },
+        "DocumentFormat": "YAML",
+        "DocumentType": "Automation",
+        "Name": "ASR-PCI_3.2.1_CloudTrail.5",
+        "Tags": [
+          {
+            "Key": "CdkGenerated",
+            "Value": "true",
+          },
+        ],
+        "UpdateMethod": "NewVersion",
+      },
+      "Type": "AWS::SSM::Document",
+    },
+    "ControlRunbooksConfig1512B566F": {
+      "Condition": "ControlRunbooksEnableConfig1Condition8CEB8627",
+      "DependsOn": [
+        "CreateWait0",
+      ],
+      "Properties": {
+        "Content": {
+          "assumeRole": "{{ AutomationAssumeRole }}",
+          "description": "### Document Name - ASR-AFSBP_1.0.0_Config.1
+## What does this document do?
+Enables AWS Config:
+* Turns on recording for all resources.
+* Creates an encrypted bucket for Config logging.
+* Creates a logging bucket for access logs for the config bucket
+* Creates an SNS topic for Config notifications
+* Creates a service-linked role
+
+## Input Parameters
+* Finding: (Required) Security Hub finding details JSON
+* AutomationAssumeRole: (Required) The ARN of the role that allows Automation to perform the actions on your behalf.
+
+## Documentation Links
+* [AWS FSBP Config.1](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-standards-fsbp-controls.html#fsbp-config-1)
+",
+          "mainSteps": [
+            {
+              "action": "aws:executeScript",
+              "inputs": {
+                "Handler": "parse_event",
+                "InputPayload": {
+                  "Finding": "{{ Finding }}",
+                  "expected_control_id": [
+                    "Config.1",
+                  ],
+                  "parse_id_pattern": "",
+                },
+                "Runtime": "python3.11",
+                "Script": "import json
+import re
+from typing import Any
+import boto3
+from botocore.config import Config
+ARN_PARTITIONS = frozenset(("aws", "aws-cn", "aws-us-gov"))
+AWS_REGION_PATTERN = re.compile(r"[a-z]{2}(?:-gov)?-[a-z]+-\\d")
+AWS_SERVICE_PATTERN = re.compile(r"[a-z][a-z0-9-]*")
+def connect_to_config(boto_config):
+    return boto3.client("config", config=boto_config)
+def connect_to_ssm(boto_config):
+    return boto3.client("ssm", config=boto_config)
+def get_solution_id():
+    return "SO0111"
+def get_solution_version():
+    ssm = connect_to_ssm(
+        Config(
+            retries={"mode": "standard"},
+            user_agent_extra=f"AwsSolution/{get_solution_id()}/unknown",
+        )
+    )
+    solution_version = "unknown"
+    try:
+        ssm_parm_value = ssm.get_parameter(
+            Name=f"/Solutions/{get_solution_id()}/member-version"
+        )["Parameter"].get("Value", "unknown")
+        solution_version = ssm_parm_value
+    except Exception as e:
+        print(e)
+        print("ERROR getting solution version")
+    return solution_version
+def get_shortname(long_name):
+    short_name = {
+        "aws-foundational-security-best-practices": "AFSBP",
+        "cis-aws-foundations-benchmark": "CIS",
+        "pci-dss": "PCI",
+        "security-control": "SC",
+    }
+    return short_name.get(long_name, None)
+def get_config_rule(rule_name):
+    boto_config = Config(
+        retries={"mode": "standard"},
+        user_agent_extra=f"AwsSolution/{get_solution_id()}/{get_solution_version()}",
+    )
+    config_rule = None
+    try:
+        configsvc = connect_to_config(boto_config)
+        config_rule = configsvc.describe_config_rules(ConfigRuleNames=[rule_name]).get(
+            "ConfigRules", []
+        )[0]
+    except Exception as e:
+        print(e)
+        exit(f"ERROR getting config rule {rule_name}")
+    return config_rule
+class FindingEvent:
+    product_arn: str | None
+    def _get_resource_id(self, parse_id_pattern, resource_index):
+        identifier_raw = self.finding_json["Resources"][0]["Id"]
+        self.resource_id = identifier_raw
+        self.resource_id_matches = []
+        if parse_id_pattern:
+            identifier_match = re.match(parse_id_pattern, identifier_raw)
+            if identifier_match:
+                for group in range(1, len(identifier_match.groups()) + 1):
+                    self.resource_id_matches.append(identifier_match.group(group))
+                self.resource_id = identifier_match.group(resource_index)
+            else:
+                exit(f"ERROR: Invalid resource Id {identifier_raw}")
+    def _get_sc_check(self):
+        match_finding_id = re.match(
+            r"^arn:(?:aws|aws-cn|aws-us-gov):securityhub:(?:[a-z]{2}(?:-gov)?-[a-z]+-\\d):\\d{12}:"
+            + "security-control/(.*)/finding/(?i:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$",
+            self.finding_json["Id"],
+        )
+        if match_finding_id:
+            self.standard_id = get_shortname("security-control")
+            self.control_id = match_finding_id.group(1)
+        return match_finding_id
+    def _get_standard_info(self):
+        match_finding_id = re.match(
+            r"^arn:(?:aws|aws-cn|aws-us-gov):securityhub:(?:[a-z]{2}(?:-gov)?-[a-z]+-\\d):\\d{12}:"
+            + r"subscription/(.*?)/v/(\\d+\\.\\d+\\.\\d+)/(.*)/finding/(?i:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$",
+            self.finding_json["Id"],
+        )
+        if match_finding_id:
+            self.standard_id = get_shortname(match_finding_id.group(1))
+            self.standard_version = match_finding_id.group(2)
+            self.control_id = match_finding_id.group(3)
+        else:
+            match_sc_finding_id = self._get_sc_check()
+            if not match_sc_finding_id:
+                self.valid_finding = False
+                self.invalid_finding_reason = (
+                    f'Finding Id is invalid: {self.finding_json["Id"]}'
+                )
+    def _fetch_aws_config_rule(self) -> tuple[str | None, dict[str, Any]]:
+        product_fields = self.finding_json.get("ProductFields", {})
+        if (
+            product_fields.get("RelatedAWSResources:0/type")
+            != "AWS::Config::ConfigRule"
+        ):
+            return None, {}
+        rule_name = product_fields.get("RelatedAWSResources:0/name")
+        if not rule_name:
+            return None, {}
+        return rule_name, get_config_rule(rule_name)
+    def _get_region_from_resource_id(self) -> None:
+        resource = self.finding_json["Resources"][0]
+        arn_parts = resource["Id"].split(":", 5)
+        if len(arn_parts) == 6:
+            arn_label, partition, service, region, _, _ = arn_parts
+            if (
+                arn_label == "arn"
+                and partition in ARN_PARTITIONS
+                and AWS_SERVICE_PATTERN.fullmatch(service) is not None
+                and AWS_REGION_PATTERN.fullmatch(region) is not None
+            ):
+                self.resource_region = region
+                return
+        self.resource_region = resource["Region"]
+    def _resolve_product_arn(self) -> None:
+        if not self.valid_finding:
+            return
+        pa_pattern = r"^arn:(?:aws|aws-cn|aws-us-gov):securityhub:[a-z]{2}(?:-gov)?-[a-z]+-\\d::(?:product|productv2)/aws/securityhub$"
+        if re.match(pa_pattern, self.product_arn or ""):
+            return
+        id_match = re.match(
+            r"^arn:(aws|aws-cn|aws-us-gov):securityhub:([a-z]{2}(?:-gov)?-[a-z]+-\\d):",
+            self.finding_id or "",
+        )
+        if not self.product_arn and id_match:
+            self.product_arn = f"arn:{id_match.group(1)}:securityhub:{id_match.group(2)}::product/aws/securityhub"
+            self.finding_json["ProductArn"] = self.product_arn
+            return
+        self.valid_finding = False
+        self.invalid_finding_reason = f"ProductArn is invalid: {self.product_arn}"
+    def __init__(
+        self,
+        finding_json: dict[str, Any],
+        parse_id_pattern: str,
+        expected_control_id: list[str],
+        resource_index: int,
+    ) -> None:
+        self.valid_finding = True
+        self.resource_region = None
+        self.control_id = None
+        self.aws_config_rule_id: str | None = None
+        self.aws_config_rule: dict[str, Any] = {}
+        self.input_params = {}
+        self.finding_json: Any = dict(finding_json)
+        self._get_resource_id(parse_id_pattern, resource_index)
+        self._get_standard_info()
+        self.account_id = self.finding_json.get("AwsAccountId", None)
+        if not re.match(r"^\\d{12}$", self.account_id or "") and self.valid_finding:
+            self.valid_finding = False
+            self.invalid_finding_reason = f"AwsAccountId is invalid: {self.account_id}"
+        self.finding_id = self.finding_json.get("Id", None)
+        self.product_arn = self.finding_json.get("ProductArn", None)
+        self._resolve_product_arn()
+        self.details = self.finding_json["Resources"][0].get("Details", {})
+        self.testmode = bool("testmode" in self.finding_json)
+        self.resource = self.finding_json["Resources"][0]
+        self._get_region_from_resource_id()
+        self.aws_config_rule_id, self.aws_config_rule = self._fetch_aws_config_rule()
+        if "InputParameters" in self.aws_config_rule:
+            self.input_params = json.loads(self.aws_config_rule["InputParameters"])
+        self.affected_object = {
+            "Type": self.resource["Type"],
+            "Id": self.resource_id,
+            "OutputKey": "Remediation.Output",
+        }
+        if not self.control_id:
+            if self.valid_finding:
+                self.valid_finding = False
+                self.invalid_finding_reason = f'Finding Id is invalid: {self.finding_json["Id"]} - missing Control Id'
+        elif self.control_id not in expected_control_id and self.valid_finding:
+            self.valid_finding = False
+            self.invalid_finding_reason = f"Control Id from input ({self.control_id}) does not match {str(expected_control_id)}"
+        if not self.resource_id and self.valid_finding:
+            self.valid_finding = False
+            self.invalid_finding_reason = (
+                "Resource Id is missing from the finding json Resources (Id)"
+            )
+        if not self.valid_finding:
+            msg = f"ERROR: {self.invalid_finding_reason}"
+            exit(msg)
+    def __str__(self):
+        return json.dumps(self.__dict__)
+def parse_event(event, _):
+    finding_event = FindingEvent(
+        event["Finding"],
+        event["parse_id_pattern"],
+        event["expected_control_id"],
+        event.get("resource_index", 1),
+    )
+    if not finding_event.valid_finding:
+        exit("ERROR: Finding is not valid")
+    return {
+        "account_id": finding_event.account_id,
+        "resource_id": finding_event.resource_id,
+        "finding_id": finding_event.finding_id,
+        "control_id": finding_event.control_id,
+        "product_arn": finding_event.product_arn,
+        "object": finding_event.affected_object,
+        "matches": finding_event.resource_id_matches,
+        "details": finding_event.details,
+        "testmode": finding_event.testmode,
+        "resource": finding_event.resource,
+        "resource_region": finding_event.resource_region,
+        "finding": finding_event.finding_json,
+        "aws_config_rule": finding_event.aws_config_rule,
+        "input_params": finding_event.input_params,
+    }",
+              },
+              "name": "ParseInput",
+              "outputs": [
+                {
+                  "Name": "FindingId",
+                  "Selector": "$.Payload.finding_id",
+                  "Type": "String",
+                },
+                {
+                  "Name": "ProductArn",
+                  "Selector": "$.Payload.product_arn",
+                  "Type": "String",
+                },
+                {
+                  "Name": "AffectedObject",
+                  "Selector": "$.Payload.object",
+                  "Type": "StringMap",
+                },
+                {
+                  "Name": "InputParams",
+                  "Selector": "$.Payload.input_params",
+                  "Type": "StringMap",
+                },
+              ],
+            },
+            {
+              "action": "aws:executeAutomation",
+              "inputs": {
+                "DocumentName": "ASR-EnableAWSConfig",
+                "RuntimeParameters": {
+                  "AutomationAssumeRole": "arn:{{ global:AWS_PARTITION }}:iam::{{ global:ACCOUNT_ID }}:role/{{ RemediationRoleName }}",
+                  "KMSKeyArn": "{{ KMSKeyArn }}",
+                  "SNSTopicName": "SO0111-ASR-AWSConfigNotification",
+                },
+              },
+              "name": "Remediation",
+              "onFailure": "step:GetRemediationDetails",
+            },
+            {
+              "action": "aws:executeAwsApi",
+              "inputs": {
+                "Api": "BatchUpdateFindings",
+                "FindingIdentifiers": [
+                  {
+                    "Id": "{{ ParseInput.FindingId }}",
+                    "ProductArn": "{{ ParseInput.ProductArn }}",
+                  },
+                ],
+                "Note": {
+                  "Text": "AWS Config enabled",
+                  "UpdatedBy": "ASR-PCI_3.2.1_Config.1",
+                },
+                "Service": "securityhub",
+                "Workflow": {
+                  "Status": "RESOLVED",
+                },
+              },
+              "name": "UpdateFinding",
+            },
+            {
+              "action": "aws:executeScript",
+              "inputs": {
+                "Handler": "get_remediation_details",
+                "InputPayload": {
+                  "execution_id": "{{ Remediation.ExecutionId }}",
+                },
+                "Runtime": "python3.11",
+                "Script": "import json
+import re
+import boto3
+def is_wrapper(execution):
+    steps = execution.get("StepExecutions", [])
+    if len(steps) != 1:
+        return False
+    step = steps[0]
+    return step.get("Action") == "aws:executeAutomation" and bool(
+        re.match(r"^\\d+_[\\w-]+$", step.get("StepName", ""))
+    )
+def get_child_id(execution):
+    steps = execution.get("StepExecutions", [])
+    return steps[0].get("Outputs", {}).get("ExecutionId", [None])[0] if steps else None
+def get_remediation_details(event, _):
+    execution_id, region = event["execution_id"], event.get("target_region")
+    client = boto3.client("ssm", region_name=region) if region else boto3.client("ssm")
+    execution = client.get_automation_execution(AutomationExecutionId=execution_id).get(
+        "AutomationExecution", {}
+    )
+    if is_wrapper(execution):
+        child_id = get_child_id(execution)
+        if child_id:
+            execution = client.get_automation_execution(
+                AutomationExecutionId=child_id
+            ).get("AutomationExecution", {})
+    return {
+        "outputs": json.dumps(execution.get("Outputs", {})),
+        "failure_message": execution.get("FailureMessage", ""),
+    }",
+              },
+              "isEnd": true,
+              "name": "GetRemediationDetails",
+              "outputs": [
+                {
+                  "Name": "Output",
+                  "Selector": "$.Payload.outputs",
+                  "Type": "String",
+                },
+                {
+                  "Name": "FailureMessage",
+                  "Selector": "$.Payload.failure_message",
+                  "Type": "String",
+                },
+              ],
+            },
+          ],
+          "outputs": [
+            "Remediation.Output",
+            "ParseInput.AffectedObject",
+            "GetRemediationDetails.Output",
+            "GetRemediationDetails.FailureMessage",
+          ],
+          "parameters": {
+            "AutomationAssumeRole": {
+              "allowedPattern": "^arn:(?:aws|aws-us-gov|aws-cn):iam::\\d{12}:role\\/[\\w+=,.@-]+$",
+              "description": "(Required) The ARN of the role that allows Automation to perform the actions on your behalf.",
+              "type": "String",
+            },
+            "Finding": {
+              "description": "The input from the Orchestrator Step function for the Config.1 finding",
+              "type": "StringMap",
+            },
+            "KMSKeyArn": {
+              "allowedPattern": "^arn:(?:aws|aws-us-gov|aws-cn):kms:(?:[a-z]{2}(?:-gov)?-[a-z]+-\\d):\\d{12}:(?:(?:^(alias\\/)[a-zA-Z0-9:/_-]+$)|(?:key\\/(?:[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12})))$",
+              "default": "{{ssm:/Solutions/SO0111/CMK_REMEDIATION_ARN}}",
+              "description": "The ARN of the KMS key created by ASR for remediations",
+              "type": "String",
+            },
+            "RemediationRoleName": {
+              "allowedPattern": "^[\\w+=,.@-]+$",
+              "default": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "SO0111-EnableAWSConfig-",
+                    {
+                      "Ref": "Namespace",
+                    },
+                  ],
+                ],
+              },
+              "type": "String",
+            },
+          },
+          "schemaVersion": "0.3",
+        },
+        "DocumentFormat": "YAML",
+        "DocumentType": "Automation",
+        "Name": "ASR-PCI_3.2.1_Config.1",
+        "Tags": [
+          {
+            "Key": "CdkGenerated",
+            "Value": "true",
+          },
+        ],
+        "UpdateMethod": "NewVersion",
+      },
+      "Type": "AWS::SSM::Document",
+    },
+    "CreateWait0": {
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "CreateIntervalSeconds": 1,
+        "DeleteIntervalSeconds": 0,
+        "DocumentPropertiesHash": "Omitted to remove snapshot dependency on document hash",
+        "ServiceToken": {
+          "Ref": "WaitProviderServiceToken",
+        },
+        "UpdateIntervalSeconds": 1,
+      },
+      "Type": "Custom::Wait",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "DeletWait0": {
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "Gate0",
+      ],
+      "Properties": {
+        "CreateIntervalSeconds": 0,
+        "DeleteIntervalSeconds": 0.5,
+        "DocumentPropertiesHash": "Omitted to remove snapshot dependency on document hash",
+        "ServiceToken": {
+          "Ref": "WaitProviderServiceToken",
+        },
+        "UpdateIntervalSeconds": 0,
+      },
+      "Type": "Custom::Wait",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "Gate0": {
+      "Metadata": {
+        "ControlRunbooksAutoScaling1BA109277Ready": {
+          "Fn::If": [
+            "ControlRunbooksEnableAutoScaling1ConditionD5DF4981",
+            {
+              "Ref": "ControlRunbooksAutoScaling1BA109277",
+            },
+            "",
+          ],
+        },
+        "ControlRunbooksCloudTrail54F5ED8E4Ready": {
+          "Fn::If": [
+            "ControlRunbooksEnableCloudTrail5Condition17B6B536",
+            {
+              "Ref": "ControlRunbooksCloudTrail54F5ED8E4",
+            },
+            "",
+          ],
+        },
+        "ControlRunbooksConfig1512B566FReady": {
+          "Fn::If": [
+            "ControlRunbooksEnableConfig1Condition8CEB8627",
+            {
+              "Ref": "ControlRunbooksConfig1512B566F",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+  },
+}
+`;

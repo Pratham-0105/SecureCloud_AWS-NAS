@@ -1,0 +1,80 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+---
+schemaVersion: '0.3'
+description: |
+  ### Document name - ASR-ConfigureAutoScalingLaunchConfigToRequireIMDSv2
+
+  ## What does this document do?
+    This document migrates the Auto Scaling group to a Launch Template that requires IMDSv2.
+    Auto Scaling groups still backed by a Launch Configuration are migrated to a Launch Template as part of the remediation.
+    The original non-compliant launch configuration is deleted once no Auto Scaling group still references it.
+
+  ## Input Parameters
+  * AutomationAssumeRole: (Required) The ARN of the role that allows Automation to perform the actions on your behalf.
+  * AutoScalingResourceId: (Required) The name of the Auto Scaling group or launch configuration from the finding.
+
+  ## Output Parameters
+  * Remediation.Output - the per-Auto-Scaling-group remediation results
+
+  ## Security Standards / Controls
+  * NIST 800-53 Rev5: AutoScaling.3
+
+assumeRole: '{{ AutomationAssumeRole }}'
+parameters:
+  AutomationAssumeRole:
+    type: String
+    description: (Required) The ARN of the role that allows Automation to perform the actions on your behalf.
+    allowedPattern: '^arn:(?:aws|aws-us-gov|aws-cn):iam::\d{12}:role/[\w+=,.@-]+$'
+  AutoScalingResourceId:
+    type: String
+    description: (Required) The name of the Auto Scaling group or launch configuration from the finding.
+    allowedPattern: '^.{1,255}$'
+outputs:
+  - Remediation.Output
+mainSteps:
+  - name: 'ResolveTarget'
+    action: 'aws:executeScript'
+    timeoutSeconds: 600
+    isEnd: false
+    inputs:
+      Runtime: 'python3.11'
+      Handler: 'resolve_auto_scaling_group_launch_source'
+      InputPayload:
+        AutoScalingResourceId: '{{AutoScalingResourceId}}'
+      Script: |-
+        %%SCRIPT=ResolveAutoScalingGroupLaunchSource.py%%
+    outputs:
+      - Name: Context
+        Selector: '$.Payload'
+        Type: 'StringMap'
+  - name: 'BuildLaunchTemplateData'
+    action: 'aws:executeScript'
+    isEnd: false
+    inputs:
+      Runtime: 'python3.11'
+      Handler: 'set_launch_template_data_require_imdsv2'
+      InputPayload:
+        Context: '{{ResolveTarget.Context}}'
+      Script: |-
+        %%SCRIPT=SetLaunchTemplateDataRequireImdsv2.py%%
+    outputs:
+      - Name: Context
+        Selector: '$.Payload'
+        Type: 'StringMap'
+  - name: 'Remediation'
+    action: 'aws:executeScript'
+    timeoutSeconds: 600
+    isEnd: true
+    inputs:
+      Runtime: 'python3.11'
+      Handler: 'apply_launch_template_to_auto_scaling_group'
+      InputPayload:
+        Context: '{{BuildLaunchTemplateData.Context}}'
+        ControlProperty: require_imdsv2
+      Script: |-
+        %%SCRIPT=ApplyLaunchTemplateToAutoScalingGroup.py%%
+    outputs:
+      - Name: Output
+        Selector: '$.Payload.response'
+        Type: 'StringMap'

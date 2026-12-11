@@ -1,0 +1,29 @@
+id: SO0111
+name: automated-security-response-on-aws
+version: v4.1.2
+cloudformation_templates:
+  - template: automated-security-response-admin.template
+    main_template: true
+  - template: automated-security-response-member-roles.template
+  - template: automated-security-response-member.template
+  - template: automated-security-response-orchestrator-log.template
+  - template: automated-security-response-remediation-runbooks.template
+  - template: playbooks/AFSBPMemberStack.template
+  - template: playbooks/AFSBPStack.template
+  - template: playbooks/CIS120MemberStack.template
+  - template: playbooks/CIS120Stack.template
+  - template: playbooks/CIS140MemberStack.template
+  - template: playbooks/CIS140Stack.template
+  - template: playbooks/PCI321MemberStack.template
+  - template: playbooks/PCI321Stack.template
+  - template: playbooks/SCMemberStack.template
+  - template: playbooks/SCStack.template
+  - template: playbooks/NIST80053MemberStack.template
+  - template: playbooks/NIST80053Stack.template
+  - template: blueprints/JiraBlueprintStack.template
+  - template: blueprints/ServiceNowBlueprintStack.template
+  - template: automated-security-response-webui-nested-stack.template
+  - template: automated-security-response-mcp-gateway-nested-stack.template
+build_environment:
+  build_image: aws/codebuild/standard:7.0
+auto_create_github_pr: true

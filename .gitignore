@@ -1,0 +1,35 @@
+# Local addition: ignore generated files and machine-specific configuration.
+
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/coverage/
+**/cdk.out/
+**/.serverless/
+
+# Local deployment and runtime configuration
+deployment/dev/local-config.json
+**/aws-exports.json
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python-generated files
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.venv/
+
+# Terraform state and local working data
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+
+# Logs and operating-system files
+*.log
+**/.DS_Store
+Thumbs.db

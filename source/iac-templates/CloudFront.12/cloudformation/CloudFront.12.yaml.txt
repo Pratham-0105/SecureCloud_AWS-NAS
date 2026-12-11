@@ -1,0 +1,23 @@
+# CloudFront.12 — CloudFront distributions should not point to non-existent S3 origins
+#
+# ASR remediation replaces the domain of each S3 origin whose bucket no longer exists with a
+# safe placeholder value, to prevent a potential malicious takeover of an orphaned S3 origin.
+# Other origins and the distribution's enabled state are not changed.
+# To apply this fix, point each affected origin at a valid origin, or remove it from your
+# CloudFront distribution.
+# NOTE: <ORIGIN_DOMAIN> — your actual origin domain.
+
+Resources:
+  {distribution}:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Origins:
+          - DomainName: <ORIGIN_DOMAIN>
+            Id: SafePlaceholderOrigin
+            CustomOriginConfig:
+              HTTPPort: 80
+              HTTPSPort: 443
+              OriginProtocolPolicy: http-only
+              OriginSSLProtocols:
+                - TLSv1.2

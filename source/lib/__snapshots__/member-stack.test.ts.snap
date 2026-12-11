@@ -1,0 +1,3361 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`member stack snapshot matches 1`] = `
+{
+  "Conditions": {
+    "CloudTrailCondition": {
+      "Fn::Equals": [
+        {
+          "Ref": "EnableCloudTrailForASRActionLog",
+        },
+        "yes",
+      ],
+    },
+    "EnableS3BucketForRedShift4": {
+      "Fn::Equals": [
+        {
+          "Ref": "CreateS3BucketForRedshiftAuditLogging",
+        },
+        "yes",
+      ],
+    },
+    "IsCommercialPartition": {
+      "Fn::Equals": [
+        {
+          "Ref": "AWS::Partition",
+        },
+        "aws",
+      ],
+    },
+    "PlaybookSelectionValidatorStandardPlaybookSelectedE86D7971": {
+      "Fn::Or": [
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "LoadAFSBPMemberStack",
+            },
+            "yes",
+          ],
+        },
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "LoadCIS120MemberStack",
+            },
+            "yes",
+          ],
+        },
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "LoadCIS140MemberStack",
+            },
+            "yes",
+          ],
+        },
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "LoadNIST80053MemberStack",
+            },
+            "yes",
+          ],
+        },
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "LoadPCI321MemberStack",
+            },
+            "yes",
+          ],
+        },
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "LoadCIS300MemberStack",
+            },
+            "yes",
+          ],
+        },
+      ],
+    },
+    "loadAFSBP1Cond": {
+      "Fn::Equals": [
+        {
+          "Ref": "LoadAFSBPMemberStack",
+        },
+        "yes",
+      ],
+    },
+    "loadAFSBPCond": {
+      "Fn::Equals": [
+        {
+          "Ref": "LoadAFSBPMemberStack",
+        },
+        "yes",
+      ],
+    },
+    "loadCIS120Cond": {
+      "Fn::Equals": [
+        {
+          "Ref": "LoadCIS120MemberStack",
+        },
+        "yes",
+      ],
+    },
+    "loadCIS140Cond": {
+      "Fn::Equals": [
+        {
+          "Ref": "LoadCIS140MemberStack",
+        },
+        "yes",
+      ],
+    },
+    "loadCIS300Cond": {
+      "Fn::Equals": [
+        {
+          "Ref": "LoadCIS300MemberStack",
+        },
+        "yes",
+      ],
+    },
+    "loadNIST800531Cond": {
+      "Fn::Equals": [
+        {
+          "Ref": "LoadNIST80053MemberStack",
+        },
+        "yes",
+      ],
+    },
+    "loadNIST80053Cond": {
+      "Fn::Equals": [
+        {
+          "Ref": "LoadNIST80053MemberStack",
+        },
+        "yes",
+      ],
+    },
+    "loadPCI321Cond": {
+      "Fn::Equals": [
+        {
+          "Ref": "LoadPCI321MemberStack",
+        },
+        "yes",
+      ],
+    },
+    "loadSC1Cond": {
+      "Fn::Equals": [
+        {
+          "Ref": "LoadSCMemberStack",
+        },
+        "yes",
+      ],
+    },
+    "loadSCCond": {
+      "Fn::Equals": [
+        {
+          "Ref": "LoadSCMemberStack",
+        },
+        "yes",
+      ],
+    },
+  },
+  "Description": "ASR Member Stack",
+  "Mappings": {
+    "NestedStackFactorySourceCodeA11A36A7": {
+      "General": {
+        "KeyPrefix": "my-solution-tmn/v9.9.9",
+        "S3Bucket": "sharrbukkit",
+      },
+    },
+    "SourceCode": {
+      "General": {
+        "KeyPrefix": "my-solution-tmn/v9.9.9",
+        "S3Bucket": "sharrbukkit",
+      },
+    },
+  },
+  "Metadata": {
+    "AWS::CloudFormation::Interface": {
+      "ParameterGroups": [
+        {
+          "Label": {
+            "default": "LogGroup Configuration",
+          },
+          "Parameters": [
+            "LogGroupName",
+          ],
+        },
+        {
+          "Label": {
+            "default": "Consolidated control finding Playbook",
+          },
+          "Parameters": [
+            "LoadSCMemberStack",
+          ],
+        },
+        {
+          "Label": {
+            "default": "Security Standard Playbooks",
+          },
+          "Parameters": [
+            "LoadAFSBPMemberStack",
+            "LoadCIS120MemberStack",
+            "LoadCIS140MemberStack",
+            "LoadCIS300MemberStack",
+            "LoadNIST80053MemberStack",
+            "LoadPCI321MemberStack",
+          ],
+        },
+        {
+          "Label": {
+            "default": "Configuration",
+          },
+          "Parameters": [
+            "CreateS3BucketForRedshiftAuditLogging",
+            "SecHubAdminAccount",
+            "Namespace",
+          ],
+        },
+      ],
+      "ParameterLabels": {
+        "LogGroupName": {
+          "default": "Provide the name of the LogGroup to be used to create Metric Filters and Alarms",
+        },
+      },
+    },
+  },
+  "Parameters": {
+    "CreateS3BucketForRedshiftAuditLogging": {
+      "AllowedValues": [
+        "yes",
+        "no",
+      ],
+      "Default": "no",
+      "Description": "Create S3 Bucket For Redshift Cluster Audit Logging.",
+      "Type": "String",
+    },
+    "EnableCloudTrailForASRActionLog": {
+      "AllowedValues": [
+        "yes",
+        "no",
+      ],
+      "Default": "no",
+      "Description": "Create a CloudTrail to monitor ASR actions in this account on the ASR CloudWatch Dashboard. ",
+      "Type": "String",
+    },
+    "LoadAFSBPMemberStack": {
+      "AllowedValues": [
+        "yes",
+        "no",
+      ],
+      "Default": "no",
+      "Description": "Install the member components for automated remediation of AFSBP controls?",
+      "Type": "String",
+    },
+    "LoadCIS120MemberStack": {
+      "AllowedValues": [
+        "yes",
+        "no",
+      ],
+      "Default": "no",
+      "Description": "Install the member components for automated remediation of CIS120 controls?",
+      "Type": "String",
+    },
+    "LoadCIS140MemberStack": {
+      "AllowedValues": [
+        "yes",
+        "no",
+      ],
+      "Default": "no",
+      "Description": "Install the member components for automated remediation of CIS140 controls?",
+      "Type": "String",
+    },
+    "LoadCIS300MemberStack": {
+      "AllowedValues": [
+        "yes",
+        "no",
+      ],
+      "Default": "no",
+      "Description": "Install the member components for automated remediation of CIS300 controls?",
+      "Type": "String",
+    },
+    "LoadNIST80053MemberStack": {
+      "AllowedValues": [
+        "yes",
+        "no",
+      ],
+      "Default": "no",
+      "Description": "Install the member components for automated remediation of NIST80053 controls?",
+      "Type": "String",
+    },
+    "LoadPCI321MemberStack": {
+      "AllowedValues": [
+        "yes",
+        "no",
+      ],
+      "Default": "no",
+      "Description": "Install the member components for automated remediation of PCI321 controls?",
+      "Type": "String",
+    },
+    "LoadSCMemberStack": {
+      "AllowedValues": [
+        "yes",
+        "no",
+      ],
+      "Default": "yes",
+      "Description": "If the consolidated control findings feature is turned on in Security Hub, enable the Security Control (SC) playbook. If the feature is turned off, enable the playbooks for the security standards that are enabled in Security Hub. The SC playbook also carries the remediations for GuardDuty, Inspector, and Macie findings. The deployment fails when the selection cannot remediate control findings under the Security Hub setting.",
+      "Type": "String",
+    },
+    "LogGroupName": {
+      "Description": "Name of the log group to be used to create metric filters and cloudwatch alarms. You must use a Log Group that is the the logging destination of a multi-region CloudTrail. Mandatory to use certain CloudWatch controls (e.g. PCI.CW.1).",
+      "MinLength": 1,
+      "Type": "String",
+    },
+    "Namespace": {
+      "AllowedPattern": "(?!(^xn--|^sthree-|^sthree-configurator|^amzn-s3-demo-|.+-s3alias|.+--ol-s3|.+.mrap|.+--x-s3$))^[a-z0-9][a-z0-9-]{1,7}[a-z0-9]$",
+      "ConstraintDescription": "The Namespace parameter must follow naming restrictions for S3 buckets and have a minimum length of 3 and a maximum length of 9. https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html",
+      "Description": "Choose a unique namespace to be added as a suffix to remediation IAM role names. The same namespace should be used in the Member Roles and Member stacks. This string should be unique for each solution deployment, but does not need to be changed during stack updates.",
+      "MaxLength": 9,
+      "MinLength": 3,
+      "Type": "String",
+    },
+    "SecHubAdminAccount": {
+      "AllowedPattern": "^\\d{12}$",
+      "Description": "Admin account number",
+      "Type": "String",
+    },
+  },
+  "Resources": {
+    "ASRLambdaLayerDAD507E4": {
+      "Properties": {
+        "CompatibleRuntimes": [
+          "python3.11",
+        ],
+        "Content": {
+          "S3Bucket": {
+            "Fn::Join": [
+              "",
+              [
+                "sharrbukkit-",
+                {
+                  "Ref": "AWS::Region",
+                },
+              ],
+            ],
+          },
+          "S3Key": my-solution-tmn/v9.9.9/lambda/layer.zip,
+        },
+        "Description": "SO0111 ASR Common functions used by the solution",
+        "LicenseInfo": "https://www.apache.org/licenses/LICENSE-2.0",
+      },
+      "Type": "AWS::Lambda::LayerVersion",
+    },
+    "BaselineConfigFunctionAA6B05B6": {
+      "DependsOn": [
+        "BaselineConfigRoleEF7E1107",
+      ],
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "LAMBDA_CONCURRENCY_CHECK",
+            "LAMBDA_INSIDE_VPC",
+          ],
+        },
+      },
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Fn::Join": [
+              "",
+              [
+                "sharrbukkit-",
+                {
+                  "Ref": "AWS::Region",
+                },
+              ],
+            ],
+          },
+          "S3Key": my-solution-tmn/v9.9.9/lambda/asr_lambdas.zip,
+        },
+        "Description": "Uploads Windows security baseline configuration to the Remediation Configuration bucket",
+        "Environment": {
+          "Variables": {
+            "LOG_LEVEL": "INFO",
+            "SOLUTION_TRADEMARKEDNAME": "my-solution-tmn",
+          },
+        },
+        "Handler": "baseline-configuration/baselineConfigurationHandler.handler",
+        "LoggingConfig": {
+          "LogGroup": {
+            "Ref": "BaselineConfigFunctionLogGroup5BCE9DC0",
+          },
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "BaselineConfigRoleEF7E1107",
+            "Arn",
+          ],
+        },
+        "Runtime": "nodejs22.x",
+        "Timeout": 300,
+      },
+      "Type": "AWS::Lambda::Function",
+    },
+    "BaselineConfigFunctionLogGroup5BCE9DC0": {
+      "DeletionPolicy": "Retain",
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "CLOUDWATCH_LOG_GROUP_ENCRYPTED",
+          ],
+        },
+      },
+      "Properties": {
+        "RetentionInDays": 3653,
+      },
+      "Type": "AWS::Logs::LogGroup",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "BaselineConfigRoleEF7E1107": {
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "IAM_NO_INLINE_POLICY_CHECK",
+            "IAM_POLICYDOCUMENT_NO_WILDCARD_RESOURCE",
+          ],
+        },
+      },
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "Policies": [
+          {
+            "PolicyDocument": {
+              "Statement": [
+                {
+                  "Action": "s3:PutObject",
+                  "Effect": "Allow",
+                  "Resource": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        {
+                          "Fn::GetAtt": [
+                            "RemediationConfigurationBucketF5FA3D12",
+                            "Arn",
+                          ],
+                        },
+                        "/baseline-overrides/*",
+                      ],
+                    ],
+                  },
+                },
+                {
+                  "Action": [
+                    "logs:CreateLogGroup",
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents",
+                  ],
+                  "Effect": "Allow",
+                  "Resource": "*",
+                },
+              ],
+              "Version": "2012-10-17",
+            },
+            "PolicyName": "BaselineConfigPolicy",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+    },
+    "BaselineConfigurationResource": {
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "BucketName": {
+          "Ref": "RemediationConfigurationBucketF5FA3D12",
+        },
+        "DeploymentTimestamp": "2025-01-01T00:00:00.000Z",
+        "ServiceToken": {
+          "Fn::GetAtt": [
+            "BaselineConfigFunctionAA6B05B6",
+            "Arn",
+          ],
+        },
+      },
+      "Type": "Custom::BaselineConfiguration",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "BucketNotificationsHandler050a0587b7544547bf325f094a3db8347ECC3691": {
+      "DependsOn": [
+        "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleB6FB88EC",
+      ],
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "LAMBDA_INSIDE_VPC",
+            "LAMBDA_CONCURRENCY_CHECK",
+          ],
+        },
+      },
+      "Properties": {
+        "Code": {
+          "ZipFile": "import boto3  # type: ignore
+import json
+import logging
+import urllib.request
+
+s3 = boto3.client("s3")
+
+EVENTBRIDGE_CONFIGURATION = 'EventBridgeConfiguration'
+CONFIGURATION_TYPES = ["TopicConfigurations", "QueueConfigurations", "LambdaFunctionConfigurations"]
+
+def handler(event: dict, context):
+  response_status = "SUCCESS"
+  error_message = ""
+  try:
+    props = event["ResourceProperties"]
+    notification_configuration = props["NotificationConfiguration"]
+    managed = props.get('Managed', 'true').lower() == 'true'
+    skipDestinationValidation = props.get('SkipDestinationValidation', 'false').lower() == 'true'
+    stack_id = event['StackId']
+    old = event.get("OldResourceProperties", {}).get("NotificationConfiguration", {})
+    if managed:
+      config = handle_managed(event["RequestType"], notification_configuration)
+    else:
+      config = handle_unmanaged(props["BucketName"], stack_id, event["RequestType"], notification_configuration, old)
+    s3.put_bucket_notification_configuration(Bucket=props["BucketName"], NotificationConfiguration=config, SkipDestinationValidation=skipDestinationValidation)
+  except Exception as e:
+    logging.exception("Failed to put bucket notification configuration")
+    response_status = "FAILED"
+    error_message = f"Error: {str(e)}. "
+  finally:
+    submit_response(event, context, response_status, error_message)
+
+def handle_managed(request_type, notification_configuration):
+  if request_type == 'Delete':
+    return {}
+  return notification_configuration
+
+def handle_unmanaged(bucket, stack_id, request_type, notification_configuration, old):
+  def get_id(n):
+    n['Id'] = ''
+    sorted_notifications = sort_filter_rules(n)
+    strToHash=json.dumps(sorted_notifications, sort_keys=True).replace('"Name": "prefix"', '"Name": "Prefix"').replace('"Name": "suffix"', '"Name": "Suffix"')
+    return f"{stack_id}-{hash(strToHash)}"
+  def with_id(n):
+    n['Id'] = get_id(n)
+    return n
+
+  external_notifications = {}
+  existing_notifications = s3.get_bucket_notification_configuration(Bucket=bucket)
+  for t in CONFIGURATION_TYPES:
+    if request_type == 'Update':
+        old_incoming_ids = [get_id(n) for n in old.get(t, [])]
+        external_notifications[t] = [n for n in existing_notifications.get(t, []) if not get_id(n) in old_incoming_ids]      
+    elif request_type == 'Delete':
+        external_notifications[t] = [n for n in existing_notifications.get(t, []) if not n['Id'].startswith(f"{stack_id}-")]
+    elif request_type == 'Create':
+        external_notifications[t] = [n for n in existing_notifications.get(t, [])]
+  if EVENTBRIDGE_CONFIGURATION in existing_notifications:
+    external_notifications[EVENTBRIDGE_CONFIGURATION] = existing_notifications[EVENTBRIDGE_CONFIGURATION]
+
+  if request_type == 'Delete':
+    return external_notifications
+
+  notifications = {}
+  for t in CONFIGURATION_TYPES:
+    external = external_notifications.get(t, [])
+    incoming = [with_id(n) for n in notification_configuration.get(t, [])]
+    notifications[t] = external + incoming
+
+  if EVENTBRIDGE_CONFIGURATION in notification_configuration:
+    notifications[EVENTBRIDGE_CONFIGURATION] = notification_configuration[EVENTBRIDGE_CONFIGURATION]
+  elif EVENTBRIDGE_CONFIGURATION in external_notifications:
+    notifications[EVENTBRIDGE_CONFIGURATION] = external_notifications[EVENTBRIDGE_CONFIGURATION]
+
+  return notifications
+
+def submit_response(event: dict, context, response_status: str, error_message: str):
+  response_body = json.dumps(
+    {
+      "Status": response_status,
+      "Reason": f"{error_message}See the details in CloudWatch Log Stream: {context.log_stream_name}",
+      "PhysicalResourceId": event.get("PhysicalResourceId") or event["LogicalResourceId"],
+      "StackId": event["StackId"],
+      "RequestId": event["RequestId"],
+      "LogicalResourceId": event["LogicalResourceId"],
+      "NoEcho": False,
+    }
+  ).encode("utf-8")
+  headers = {"content-type": "", "content-length": str(len(response_body))}
+  try:
+    req = urllib.request.Request(url=event["ResponseURL"], headers=headers, data=response_body, method="PUT")
+    with urllib.request.urlopen(req) as response:
+      print(response.read().decode("utf-8"))
+    print("Status code: " + response.reason)
+  except Exception as e:
+      print("send(..) failed executing request.urlopen(..): " + str(e))
+
+def sort_filter_rules(json_obj):
+  if not isinstance(json_obj, dict):
+      return json_obj
+  for key, value in json_obj.items():
+      if isinstance(value, dict):
+          json_obj[key] = sort_filter_rules(value)
+      elif isinstance(value, list):
+          json_obj[key] = [sort_filter_rules(item) for item in value]
+  if "Filter" in json_obj and "Key" in json_obj["Filter"] and "FilterRules" in json_obj["Filter"]["Key"]:
+      filter_rules = json_obj["Filter"]["Key"]["FilterRules"]
+      sorted_filter_rules = sorted(filter_rules, key=lambda x: x["Name"])
+      json_obj["Filter"]["Key"]["FilterRules"] = sorted_filter_rules
+  return json_obj",
+        },
+        "Description": "AWS CloudFormation handler for "Custom::S3BucketNotifications" resources (@aws-cdk/aws-s3)",
+        "Handler": "index.handler",
+        "Role": {
+          "Fn::GetAtt": [
+            "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleB6FB88EC",
+            "Arn",
+          ],
+        },
+        "Runtime": "python3.13",
+        "Timeout": 300,
+      },
+      "Type": "AWS::Lambda::Function",
+    },
+    "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleB6FB88EC": {
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Join": [
+              "",
+              [
+                "arn:",
+                {
+                  "Ref": "AWS::Partition",
+                },
+                ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+              ],
+            ],
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+    },
+    "MemberCloudTrailNestedStackMemberCloudTrailNestedStackResource2ED3A9F6": {
+      "Condition": "CloudTrailCondition",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "NestedStackFactoryGateMemberCloudTrailStackD769B835",
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "CloudTrailLogGroupName": "SO0111-ASR-CloudTrailEvents",
+          "LogWriterRoleArn": {
+            "Fn::Join": [
+              "",
+              [
+                "arn:",
+                {
+                  "Ref": "AWS::Partition",
+                },
+                ":iam::",
+                {
+                  "Ref": "SecHubAdminAccount",
+                },
+                ":role/CrossAccountLogWriterRole",
+              ],
+            ],
+          },
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/automated-security-response-member-cloudtrail.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "MetricResourcesASRDeploymentCustomResourceLambda02CE6550": {
+      "DependsOn": [
+        "MetricResourcesMetricResourcesRoleC49ABA6D",
+      ],
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "LAMBDA_INSIDE_VPC",
+            "LAMBDA_CONCURRENCY_CHECK",
+          ],
+        },
+      },
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Fn::Join": [
+              "",
+              [
+                "sharrbukkit-",
+                {
+                  "Ref": "AWS::Region",
+                },
+              ],
+            ],
+          },
+          "S3Key": my-solution-tmn/v9.9.9/lambda/deployment_metrics_custom_resource.zip,
+        },
+        "Description": "ASR - Handles deployment related custom actions",
+        "Environment": {
+          "Variables": {
+            "AWS_ACCOUNT_ID": {
+              "Ref": "AWS::AccountId",
+            },
+            "AWS_PARTITION": {
+              "Ref": "AWS::Partition",
+            },
+            "LOG_LEVEL": "INFO",
+            "POWERTOOLS_LOGGER_LOG_EVENT": "false",
+            "POWERTOOLS_LOG_LEVEL": "INFO",
+            "POWERTOOLS_SERVICE_NAME": "deployment_metrics_custom_resource",
+            "POWERTOOLS_TRACER_CAPTURE_ERROR": "true",
+            "POWERTOOLS_TRACER_CAPTURE_RESPONSE": "true",
+            "SOLUTION_ID": "SO9999",
+            "SOLUTION_VERSION": "v9.9.9",
+            "STACK_ID": {
+              "Ref": "AWS::StackId",
+            },
+          },
+        },
+        "Handler": "deployment_metrics_custom_resource.lambda_handler",
+        "Layers": [
+          {
+            "Ref": "ASRLambdaLayerDAD507E4",
+          },
+        ],
+        "LoggingConfig": {
+          "LogGroup": {
+            "Ref": "MetricResourcesASRDeploymentCustomResourceLambdaLogGroup9FC7DFE7",
+          },
+        },
+        "MemorySize": 256,
+        "Role": {
+          "Fn::GetAtt": [
+            "MetricResourcesMetricResourcesRoleC49ABA6D",
+            "Arn",
+          ],
+        },
+        "Runtime": "python3.11",
+        "Timeout": 5,
+      },
+      "Type": "AWS::Lambda::Function",
+    },
+    "MetricResourcesASRDeploymentCustomResourceLambdaLogGroup9FC7DFE7": {
+      "DeletionPolicy": "Retain",
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "CLOUDWATCH_LOG_GROUP_ENCRYPTED",
+          ],
+        },
+      },
+      "Properties": {
+        "RetentionInDays": 3653,
+      },
+      "Type": "AWS::Logs::LogGroup",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "MetricResourcesASRDeploymentMetricsCustomResource0940D9B2": {
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "SecurityHubV2PolicyDependency": {
+          "Fn::If": [
+            "IsCommercialPartition",
+            {
+              "Ref": "MetricResourcesMetricResourcesSecurityHubV2PolicyEF1A676B",
+            },
+            {
+              "Ref": "AWS::NoValue",
+            },
+          ],
+        },
+        "ServiceToken": {
+          "Fn::GetAtt": [
+            "MetricResourcesASRDeploymentCustomResourceLambda02CE6550",
+            "Arn",
+          ],
+        },
+        "StackParameters": {
+          "CreateS3BucketForRedshiftAuditLogging": {
+            "Ref": "CreateS3BucketForRedshiftAuditLogging",
+          },
+          "EnableCloudTrailForASRActionLog": {
+            "Ref": "EnableCloudTrailForASRActionLog",
+          },
+          "LoadAFSBPMemberStack": {
+            "Ref": "LoadAFSBPMemberStack",
+          },
+          "LoadCIS120MemberStack": {
+            "Ref": "LoadCIS120MemberStack",
+          },
+          "LoadCIS140MemberStack": {
+            "Ref": "LoadCIS140MemberStack",
+          },
+          "LoadCIS300MemberStack": {
+            "Ref": "LoadCIS300MemberStack",
+          },
+          "LoadNIST80053MemberStack": {
+            "Ref": "LoadNIST80053MemberStack",
+          },
+          "LoadPCI321MemberStack": {
+            "Ref": "LoadPCI321MemberStack",
+          },
+          "LoadSCMemberStack": {
+            "Ref": "LoadSCMemberStack",
+          },
+          "LogGroupName": {
+            "Ref": "LogGroupName",
+          },
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+        },
+        "Timestamp": "1735689600000",
+        "VersionParameterName": {
+          "Ref": "SHARRMemberVersionEDAB5C42",
+        },
+      },
+      "Type": "Custom::DeploymentMetrics",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "MetricResourcesMetricResourcesRoleC49ABA6D": {
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "IAM_NO_INLINE_POLICY_CHECK",
+            "IAM_POLICYDOCUMENT_NO_WILDCARD_RESOURCE",
+          ],
+        },
+      },
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "Policies": [
+          {
+            "PolicyDocument": {
+              "Statement": [
+                {
+                  "Action": "cloudwatch:PutMetricData",
+                  "Effect": "Allow",
+                  "Resource": "*",
+                },
+                {
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents",
+                  ],
+                  "Effect": "Allow",
+                  "Resource": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "arn:",
+                        {
+                          "Ref": "AWS::Partition",
+                        },
+                        ":logs:*:",
+                        {
+                          "Ref": "AWS::AccountId",
+                        },
+                        ":log-group:*:log-stream:*",
+                      ],
+                    ],
+                  },
+                },
+                {
+                  "Action": "logs:CreateLogGroup",
+                  "Effect": "Allow",
+                  "Resource": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "arn:",
+                        {
+                          "Ref": "AWS::Partition",
+                        },
+                        ":logs:*:",
+                        {
+                          "Ref": "AWS::AccountId",
+                        },
+                        ":log-group:*",
+                      ],
+                    ],
+                  },
+                },
+                {
+                  "Action": [
+                    "ssm:GetParameter",
+                    "ssm:GetParameters",
+                    "ssm:PutParameter",
+                    "ssm:DeleteParameter",
+                  ],
+                  "Effect": "Allow",
+                  "Resource": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "arn:",
+                        {
+                          "Ref": "AWS::Partition",
+                        },
+                        ":ssm:*:",
+                        {
+                          "Ref": "AWS::AccountId",
+                        },
+                        ":parameter/Solutions/SO0111/*",
+                      ],
+                    ],
+                  },
+                },
+              ],
+              "Version": "2012-10-17",
+            },
+            "PolicyName": "LambdaPolicy",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+    },
+    "MetricResourcesMetricResourcesSecurityHubV2PolicyEF1A676B": {
+      "Condition": "IsCommercialPartition",
+      "Properties": {
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "securityhub:DescribeSecurityHubV2",
+              "Effect": "Allow",
+              "Resource": "*",
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "PolicyName": "MetricResourcesMetricResourcesSecurityHubV2PolicyEF1A676B",
+        "Roles": [
+          {
+            "Ref": "MetricResourcesMetricResourcesRoleC49ABA6D",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Policy",
+    },
+    "NestedStackFactoryGateMemberCloudTrailStackD769B835": {
+      "Metadata": {
+        "PlaybookMemberStackAFSBP1Ready": {
+          "Fn::If": [
+            "loadAFSBP1Cond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP1",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackAFSBPReady": {
+          "Fn::If": [
+            "loadAFSBPCond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS120Ready": {
+          "Fn::If": [
+            "loadCIS120Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS120",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS140Ready": {
+          "Fn::If": [
+            "loadCIS140Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS140",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS300Ready": {
+          "Fn::If": [
+            "loadCIS300Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS300",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST800531Ready": {
+          "Fn::If": [
+            "loadNIST800531Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST800531",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST80053Ready": {
+          "Fn::If": [
+            "loadNIST80053Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST80053",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackPCI321Ready": {
+          "Fn::If": [
+            "loadPCI321Cond",
+            {
+              "Ref": "PlaybookMemberStackPCI321",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackSC1Ready": {
+          "Fn::If": [
+            "loadSC1Cond",
+            {
+              "Ref": "PlaybookMemberStackSC1",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackSCReady": {
+          "Fn::If": [
+            "loadSCCond",
+            {
+              "Ref": "PlaybookMemberStackSC",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+    "NestedStackFactoryGatePlaybookMemberStackAFSBP137036A57": {
+      "Metadata": {
+        "PlaybookMemberStackAFSBPReady": {
+          "Fn::If": [
+            "loadAFSBPCond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+    "NestedStackFactoryGatePlaybookMemberStackCIS120E08EFB8B": {
+      "Metadata": {
+        "PlaybookMemberStackAFSBP1Ready": {
+          "Fn::If": [
+            "loadAFSBP1Cond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP1",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackAFSBPReady": {
+          "Fn::If": [
+            "loadAFSBPCond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+    "NestedStackFactoryGatePlaybookMemberStackCIS1402A4735A6": {
+      "Metadata": {
+        "PlaybookMemberStackAFSBP1Ready": {
+          "Fn::If": [
+            "loadAFSBP1Cond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP1",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackAFSBPReady": {
+          "Fn::If": [
+            "loadAFSBPCond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS120Ready": {
+          "Fn::If": [
+            "loadCIS120Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS120",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+    "NestedStackFactoryGatePlaybookMemberStackCIS300FA804242": {
+      "Metadata": {
+        "PlaybookMemberStackAFSBP1Ready": {
+          "Fn::If": [
+            "loadAFSBP1Cond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP1",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackAFSBPReady": {
+          "Fn::If": [
+            "loadAFSBPCond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS120Ready": {
+          "Fn::If": [
+            "loadCIS120Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS120",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS140Ready": {
+          "Fn::If": [
+            "loadCIS140Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS140",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST800531Ready": {
+          "Fn::If": [
+            "loadNIST800531Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST800531",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST80053Ready": {
+          "Fn::If": [
+            "loadNIST80053Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST80053",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackPCI321Ready": {
+          "Fn::If": [
+            "loadPCI321Cond",
+            {
+              "Ref": "PlaybookMemberStackPCI321",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+    "NestedStackFactoryGatePlaybookMemberStackNIST8005311D6A30FD": {
+      "Metadata": {
+        "PlaybookMemberStackAFSBP1Ready": {
+          "Fn::If": [
+            "loadAFSBP1Cond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP1",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackAFSBPReady": {
+          "Fn::If": [
+            "loadAFSBPCond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS120Ready": {
+          "Fn::If": [
+            "loadCIS120Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS120",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS140Ready": {
+          "Fn::If": [
+            "loadCIS140Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS140",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST80053Ready": {
+          "Fn::If": [
+            "loadNIST80053Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST80053",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+    "NestedStackFactoryGatePlaybookMemberStackNIST80053C3D22DE7": {
+      "Metadata": {
+        "PlaybookMemberStackAFSBP1Ready": {
+          "Fn::If": [
+            "loadAFSBP1Cond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP1",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackAFSBPReady": {
+          "Fn::If": [
+            "loadAFSBPCond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS120Ready": {
+          "Fn::If": [
+            "loadCIS120Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS120",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS140Ready": {
+          "Fn::If": [
+            "loadCIS140Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS140",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+    "NestedStackFactoryGatePlaybookMemberStackPCI3214A12B906": {
+      "Metadata": {
+        "PlaybookMemberStackAFSBP1Ready": {
+          "Fn::If": [
+            "loadAFSBP1Cond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP1",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackAFSBPReady": {
+          "Fn::If": [
+            "loadAFSBPCond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS120Ready": {
+          "Fn::If": [
+            "loadCIS120Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS120",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS140Ready": {
+          "Fn::If": [
+            "loadCIS140Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS140",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST800531Ready": {
+          "Fn::If": [
+            "loadNIST800531Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST800531",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST80053Ready": {
+          "Fn::If": [
+            "loadNIST80053Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST80053",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+    "NestedStackFactoryGatePlaybookMemberStackSC0515DB36": {
+      "Metadata": {
+        "PlaybookMemberStackAFSBP1Ready": {
+          "Fn::If": [
+            "loadAFSBP1Cond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP1",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackAFSBPReady": {
+          "Fn::If": [
+            "loadAFSBPCond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS120Ready": {
+          "Fn::If": [
+            "loadCIS120Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS120",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS140Ready": {
+          "Fn::If": [
+            "loadCIS140Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS140",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS300Ready": {
+          "Fn::If": [
+            "loadCIS300Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS300",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST800531Ready": {
+          "Fn::If": [
+            "loadNIST800531Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST800531",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST80053Ready": {
+          "Fn::If": [
+            "loadNIST80053Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST80053",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackPCI321Ready": {
+          "Fn::If": [
+            "loadPCI321Cond",
+            {
+              "Ref": "PlaybookMemberStackPCI321",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+    "NestedStackFactoryGatePlaybookMemberStackSC1042EDDD9": {
+      "Metadata": {
+        "PlaybookMemberStackAFSBP1Ready": {
+          "Fn::If": [
+            "loadAFSBP1Cond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP1",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackAFSBPReady": {
+          "Fn::If": [
+            "loadAFSBPCond",
+            {
+              "Ref": "PlaybookMemberStackAFSBP",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS120Ready": {
+          "Fn::If": [
+            "loadCIS120Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS120",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS140Ready": {
+          "Fn::If": [
+            "loadCIS140Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS140",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackCIS300Ready": {
+          "Fn::If": [
+            "loadCIS300Cond",
+            {
+              "Ref": "PlaybookMemberStackCIS300",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST800531Ready": {
+          "Fn::If": [
+            "loadNIST800531Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST800531",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackNIST80053Ready": {
+          "Fn::If": [
+            "loadNIST80053Cond",
+            {
+              "Ref": "PlaybookMemberStackNIST80053",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackPCI321Ready": {
+          "Fn::If": [
+            "loadPCI321Cond",
+            {
+              "Ref": "PlaybookMemberStackPCI321",
+            },
+            "",
+          ],
+        },
+        "PlaybookMemberStackSCReady": {
+          "Fn::If": [
+            "loadSCCond",
+            {
+              "Ref": "PlaybookMemberStackSC",
+            },
+            "",
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::WaitConditionHandle",
+    },
+    "PlaybookMemberStackAFSBP": {
+      "Condition": "loadAFSBPCond",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/playbooks/AFSBPMemberStack.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "PlaybookMemberStackAFSBP1": {
+      "Condition": "loadAFSBP1Cond",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "NestedStackFactoryGatePlaybookMemberStackAFSBP137036A57",
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/playbooks/AFSBPMemberStack1.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "PlaybookMemberStackCIS120": {
+      "Condition": "loadCIS120Cond",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "NestedStackFactoryGatePlaybookMemberStackCIS120E08EFB8B",
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/playbooks/CIS120MemberStack.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "PlaybookMemberStackCIS140": {
+      "Condition": "loadCIS140Cond",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "NestedStackFactoryGatePlaybookMemberStackCIS1402A4735A6",
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/playbooks/CIS140MemberStack.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "PlaybookMemberStackCIS300": {
+      "Condition": "loadCIS300Cond",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "NestedStackFactoryGatePlaybookMemberStackCIS300FA804242",
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/playbooks/CIS300MemberStack.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "PlaybookMemberStackNIST80053": {
+      "Condition": "loadNIST80053Cond",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "NestedStackFactoryGatePlaybookMemberStackNIST80053C3D22DE7",
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/playbooks/NIST80053MemberStack.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "PlaybookMemberStackNIST800531": {
+      "Condition": "loadNIST800531Cond",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "NestedStackFactoryGatePlaybookMemberStackNIST8005311D6A30FD",
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/playbooks/NIST80053MemberStack1.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "PlaybookMemberStackPCI321": {
+      "Condition": "loadPCI321Cond",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "NestedStackFactoryGatePlaybookMemberStackPCI3214A12B906",
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/playbooks/PCI321MemberStack.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "PlaybookMemberStackSC": {
+      "Condition": "loadSCCond",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "NestedStackFactoryGatePlaybookMemberStackSC0515DB36",
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/playbooks/SCMemberStack.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "PlaybookMemberStackSC1": {
+      "Condition": "loadSC1Cond",
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "NestedStackFactoryGatePlaybookMemberStackSC1042EDDD9",
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+        "RunbookStackNoRoles",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "SecHubAdminAccount": {
+            "Ref": "SecHubAdminAccount",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/playbooks/SCMemberStack1.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "PlaybookSelectionValidatorFunction3A33AC6B": {
+      "DependsOn": [
+        "PlaybookSelectionValidatorRoleD5419340",
+      ],
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "LAMBDA_INSIDE_VPC",
+            "LAMBDA_CONCURRENCY_CHECK",
+          ],
+        },
+      },
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Fn::Join": [
+              "",
+              [
+                "sharrbukkit-",
+                {
+                  "Ref": "AWS::Region",
+                },
+              ],
+            ],
+          },
+          "S3Key": my-solution-tmn/v9.9.9/lambda/playbook_selection_validator.zip,
+        },
+        "Description": "ASR - Validates the playbook selection against the Security Hub settings",
+        "Environment": {
+          "Variables": {
+            "LOG_LEVEL": "INFO",
+          },
+        },
+        "Handler": "playbook_selection_validator.lambda_handler",
+        "LoggingConfig": {
+          "LogGroup": {
+            "Ref": "PlaybookSelectionValidatorLogGroup23A7D958",
+          },
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "PlaybookSelectionValidatorRoleD5419340",
+            "Arn",
+          ],
+        },
+        "Runtime": "python3.11",
+        "Timeout": 300,
+      },
+      "Type": "AWS::Lambda::Function",
+    },
+    "PlaybookSelectionValidatorLogGroup23A7D958": {
+      "DeletionPolicy": "Retain",
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "CLOUDWATCH_LOG_GROUP_ENCRYPTED",
+          ],
+        },
+      },
+      "Properties": {
+        "RetentionInDays": 3653,
+      },
+      "Type": "AWS::Logs::LogGroup",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "PlaybookSelectionValidatorRoleD5419340": {
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "IAM_NO_INLINE_POLICY_CHECK",
+          ],
+        },
+      },
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "Description": "Reads the Security Hub settings to validate the ASR playbook selection",
+        "Policies": [
+          {
+            "PolicyDocument": {
+              "Statement": [
+                {
+                  "Action": "securityhub:DescribeHub",
+                  "Effect": "Allow",
+                  "Resource": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "arn:",
+                        {
+                          "Ref": "AWS::Partition",
+                        },
+                        ":securityhub:",
+                        {
+                          "Ref": "AWS::Region",
+                        },
+                        ":",
+                        {
+                          "Ref": "AWS::AccountId",
+                        },
+                        ":hub/default",
+                      ],
+                    ],
+                  },
+                },
+                {
+                  "Action": "cloudformation:DescribeStacks",
+                  "Effect": "Allow",
+                  "Resource": {
+                    "Ref": "AWS::StackId",
+                  },
+                },
+                {
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents",
+                  ],
+                  "Effect": "Allow",
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "PlaybookSelectionValidatorLogGroup23A7D958",
+                      "Arn",
+                    ],
+                  },
+                },
+              ],
+              "Version": "2012-10-17",
+            },
+            "PolicyName": "PlaybookSelectionValidatorPolicy",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+    },
+    "PlaybookSelectionValidatorValidation1A2A95E6": {
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "SecurityControlPlaybookSelected": {
+          "Ref": "LoadSCMemberStack",
+        },
+        "SecurityHubRequired": "no",
+        "ServiceToken": {
+          "Fn::GetAtt": [
+            "PlaybookSelectionValidatorFunction3A33AC6B",
+            "Arn",
+          ],
+        },
+        "StandardPlaybookSelected": {
+          "Fn::If": [
+            "PlaybookSelectionValidatorStandardPlaybookSelectedE86D7971",
+            "yes",
+            "no",
+          ],
+        },
+        "Timestamp": "1735689600000",
+      },
+      "Type": "Custom::PlaybookSelectionValidator",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "RemediationConfigAccessLogs08FBABE2": {
+      "DeletionPolicy": "Retain",
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "S3_BUCKET_LOGGING_ENABLED",
+          ],
+        },
+      },
+      "Properties": {
+        "AccessControl": "LogDeliveryWrite",
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256",
+              },
+            },
+          ],
+        },
+        "LifecycleConfiguration": {
+          "Rules": [
+            {
+              "ExpirationInDays": 90,
+              "Id": "ExpireAccessLogs",
+              "Status": "Enabled",
+            },
+          ],
+        },
+        "OwnershipControls": {
+          "Rules": [
+            {
+              "ObjectOwnership": "ObjectWriter",
+            },
+          ],
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true,
+        },
+        "VersioningConfiguration": {
+          "Status": "Enabled",
+        },
+      },
+      "Type": "AWS::S3::Bucket",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "RemediationConfigAccessLogsPolicy24BAACEC": {
+      "Properties": {
+        "Bucket": {
+          "Ref": "RemediationConfigAccessLogs08FBABE2",
+        },
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "s3:*",
+              "Condition": {
+                "Bool": {
+                  "aws:SecureTransport": "false",
+                },
+              },
+              "Effect": "Deny",
+              "Principal": {
+                "AWS": "*",
+              },
+              "Resource": [
+                {
+                  "Fn::GetAtt": [
+                    "RemediationConfigAccessLogs08FBABE2",
+                    "Arn",
+                  ],
+                },
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      {
+                        "Fn::GetAtt": [
+                          "RemediationConfigAccessLogs08FBABE2",
+                          "Arn",
+                        ],
+                      },
+                      "/*",
+                    ],
+                  ],
+                },
+              ],
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+      },
+      "Type": "AWS::S3::BucketPolicy",
+    },
+    "RemediationConfigBucketAccessPolicyF4D04687": {
+      "DeletionPolicy": "RetainExceptOnCreate",
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "IAM_POLICYDOCUMENT_NO_WILDCARD_RESOURCE",
+            "CFN_NO_EXPLICIT_RESOURCE_NAMES",
+          ],
+        },
+      },
+      "Properties": {
+        "Description": {
+          "Fn::Join": [
+            "",
+            [
+              "Read-only access to the ASR remediation configuration bucket (patch and baseline overrides) in ",
+              {
+                "Ref": "AWS::Region",
+              },
+              ". Attached by the Inspector.InstanceVulnerability remediation to the target EC2 instance role.",
+            ],
+          ],
+        },
+        "ManagedPolicyName": {
+          "Fn::Join": [
+            "",
+            [
+              "ASR-RemediationConfigBucketAccess-",
+              {
+                "Ref": "AWS::Region",
+              },
+            ],
+          ],
+        },
+        "Path": "/",
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "s3:GetObject",
+              "Effect": "Allow",
+              "Resource": [
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      {
+                        "Fn::GetAtt": [
+                          "RemediationConfigurationBucketF5FA3D12",
+                          "Arn",
+                        ],
+                      },
+                      "/install-overrides/*",
+                    ],
+                  ],
+                },
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      {
+                        "Fn::GetAtt": [
+                          "RemediationConfigurationBucketF5FA3D12",
+                          "Arn",
+                        ],
+                      },
+                      "/baseline-overrides/*",
+                    ],
+                  ],
+                },
+              ],
+            },
+            {
+              "Action": "s3:ListBucket",
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "RemediationConfigurationBucketF5FA3D12",
+                  "Arn",
+                ],
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+      },
+      "Type": "AWS::IAM::ManagedPolicy",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "RemediationConfigMonitoringTopicC62EFF45": {
+      "Properties": {
+        "DisplayName": "ASR Remediation Config Bucket Monitoring",
+        "KmsMasterKeyId": {
+          "Fn::GetAtt": [
+            "SHARRRemediationKeyE744743D",
+            "Arn",
+          ],
+        },
+      },
+      "Type": "AWS::SNS::Topic",
+    },
+    "RemediationConfigMonitoringTopicPolicyA3412541": {
+      "Properties": {
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sns:Publish",
+              "Condition": {
+                "ArnLike": {
+                  "aws:SourceArn": {
+                    "Fn::GetAtt": [
+                      "RemediationConfigurationBucketF5FA3D12",
+                      "Arn",
+                    ],
+                  },
+                },
+              },
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "s3.amazonaws.com",
+              },
+              "Resource": {
+                "Ref": "RemediationConfigMonitoringTopicC62EFF45",
+              },
+              "Sid": "0",
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "Topics": [
+          {
+            "Ref": "RemediationConfigMonitoringTopicC62EFF45",
+          },
+        ],
+      },
+      "Type": "AWS::SNS::TopicPolicy",
+    },
+    "RemediationConfigurationBucketF5FA3D12": {
+      "DeletionPolicy": "RetainExceptOnCreate",
+      "Properties": {
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256",
+              },
+            },
+          ],
+        },
+        "BucketName": {
+          "Fn::Join": [
+            "",
+            [
+              "so0111-asr-remediation-",
+              {
+                "Ref": "AWS::Region",
+              },
+              "-",
+              {
+                "Ref": "AWS::AccountId",
+              },
+            ],
+          ],
+        },
+        "LifecycleConfiguration": {
+          "Rules": [
+            {
+              "ExpirationInDays": 90,
+              "Id": "GuardDutyBackupRetention",
+              "Prefix": "guardduty-backups/",
+              "Status": "Enabled",
+            },
+            {
+              "ExpirationInDays": 7,
+              "Id": "InstallOverrideListExpiration",
+              "Prefix": "install-overrides/",
+              "Status": "Enabled",
+            },
+            {
+              "ExpirationInDays": 365,
+              "Id": "RollbackSnapshotRetention",
+              "Prefix": "snapshots/",
+              "Status": "Enabled",
+            },
+          ],
+        },
+        "LoggingConfiguration": {
+          "DestinationBucketName": {
+            "Ref": "RemediationConfigAccessLogs08FBABE2",
+          },
+          "LogFilePrefix": "remediation-config-access-logs/",
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true,
+        },
+        "VersioningConfiguration": {
+          "Status": "Enabled",
+        },
+      },
+      "Type": "AWS::S3::Bucket",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "RemediationConfigurationBucketNameParam450ACC24": {
+      "Properties": {
+        "Description": "S3 bucket name for ASR remediation configuration files (patch overrides, GuardDuty backups)",
+        "Name": "/Solutions/SO9999/RemediationConfigurationBucket",
+        "Type": "String",
+        "Value": {
+          "Ref": "RemediationConfigurationBucketF5FA3D12",
+        },
+      },
+      "Type": "AWS::SSM::Parameter",
+    },
+    "RemediationConfigurationBucketNotificationsE3D136AD": {
+      "DependsOn": [
+        "RemediationConfigMonitoringTopicPolicyA3412541",
+        "RemediationConfigMonitoringTopicC62EFF45",
+        "RemediationConfigurationBucketNotificationsHandlerPolicy465AD009",
+        "RemediationConfigurationBucketPolicyE889843F",
+      ],
+      "Properties": {
+        "BucketName": {
+          "Ref": "RemediationConfigurationBucketF5FA3D12",
+        },
+        "Managed": true,
+        "NotificationConfiguration": {
+          "TopicConfigurations": [
+            {
+              "Events": [
+                "s3:ObjectCreated:*",
+              ],
+              "Filter": {
+                "Key": {
+                  "FilterRules": [
+                    {
+                      "Name": "prefix",
+                      "Value": "guardduty-backups/",
+                    },
+                  ],
+                },
+              },
+              "TopicArn": {
+                "Ref": "RemediationConfigMonitoringTopicC62EFF45",
+              },
+            },
+            {
+              "Events": [
+                "s3:ObjectRemoved:*",
+              ],
+              "Filter": {
+                "Key": {
+                  "FilterRules": [
+                    {
+                      "Name": "prefix",
+                      "Value": "guardduty-backups/",
+                    },
+                  ],
+                },
+              },
+              "TopicArn": {
+                "Ref": "RemediationConfigMonitoringTopicC62EFF45",
+              },
+            },
+            {
+              "Events": [
+                "s3:ObjectCreated:*",
+              ],
+              "Filter": {
+                "Key": {
+                  "FilterRules": [
+                    {
+                      "Name": "prefix",
+                      "Value": "install-overrides/",
+                    },
+                  ],
+                },
+              },
+              "TopicArn": {
+                "Ref": "RemediationConfigMonitoringTopicC62EFF45",
+              },
+            },
+            {
+              "Events": [
+                "s3:ObjectRemoved:*",
+              ],
+              "Filter": {
+                "Key": {
+                  "FilterRules": [
+                    {
+                      "Name": "prefix",
+                      "Value": "install-overrides/",
+                    },
+                  ],
+                },
+              },
+              "TopicArn": {
+                "Ref": "RemediationConfigMonitoringTopicC62EFF45",
+              },
+            },
+            {
+              "Events": [
+                "s3:ObjectCreated:*",
+              ],
+              "Filter": {
+                "Key": {
+                  "FilterRules": [
+                    {
+                      "Name": "prefix",
+                      "Value": "baseline-overrides/",
+                    },
+                  ],
+                },
+              },
+              "TopicArn": {
+                "Ref": "RemediationConfigMonitoringTopicC62EFF45",
+              },
+            },
+            {
+              "Events": [
+                "s3:ObjectRemoved:*",
+              ],
+              "Filter": {
+                "Key": {
+                  "FilterRules": [
+                    {
+                      "Name": "prefix",
+                      "Value": "baseline-overrides/",
+                    },
+                  ],
+                },
+              },
+              "TopicArn": {
+                "Ref": "RemediationConfigMonitoringTopicC62EFF45",
+              },
+            },
+          ],
+        },
+        "ServiceToken": {
+          "Fn::GetAtt": [
+            "BucketNotificationsHandler050a0587b7544547bf325f094a3db8347ECC3691",
+            "Arn",
+          ],
+        },
+        "SkipDestinationValidation": false,
+      },
+      "Type": "Custom::S3BucketNotifications",
+    },
+    "RemediationConfigurationBucketNotificationsHandlerPolicy465AD009": {
+      "Properties": {
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "s3:PutBucketNotification",
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "RemediationConfigurationBucketF5FA3D12",
+                  "Arn",
+                ],
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "PolicyName": "RemediationConfigurationBucketNotificationsHandlerPolicy465AD009",
+        "Roles": [
+          {
+            "Ref": "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleB6FB88EC",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Policy",
+    },
+    "RemediationConfigurationBucketPolicyE889843F": {
+      "Properties": {
+        "Bucket": {
+          "Ref": "RemediationConfigurationBucketF5FA3D12",
+        },
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "s3:*",
+              "Condition": {
+                "Bool": {
+                  "aws:SecureTransport": "false",
+                },
+              },
+              "Effect": "Deny",
+              "Principal": {
+                "AWS": "*",
+              },
+              "Resource": [
+                {
+                  "Fn::GetAtt": [
+                    "RemediationConfigurationBucketF5FA3D12",
+                    "Arn",
+                  ],
+                },
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      {
+                        "Fn::GetAtt": [
+                          "RemediationConfigurationBucketF5FA3D12",
+                          "Arn",
+                        ],
+                      },
+                      "/*",
+                    ],
+                  ],
+                },
+              ],
+            },
+            {
+              "Action": "s3:GetObject",
+              "Condition": {
+                "StringEquals": {
+                  "aws:PrincipalAccount": {
+                    "Ref": "AWS::AccountId",
+                  },
+                },
+              },
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition",
+                      },
+                      ":iam::",
+                      {
+                        "Ref": "AWS::AccountId",
+                      },
+                      ":root",
+                    ],
+                  ],
+                },
+              },
+              "Resource": [
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      {
+                        "Fn::GetAtt": [
+                          "RemediationConfigurationBucketF5FA3D12",
+                          "Arn",
+                        ],
+                      },
+                      "/install-overrides/*",
+                    ],
+                  ],
+                },
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      {
+                        "Fn::GetAtt": [
+                          "RemediationConfigurationBucketF5FA3D12",
+                          "Arn",
+                        ],
+                      },
+                      "/baseline-overrides/*",
+                    ],
+                  ],
+                },
+              ],
+              "Sid": "AllowEC2ReadForPatching",
+            },
+            {
+              "Action": "s3:ListBucket",
+              "Condition": {
+                "StringLike": {
+                  "s3:prefix": [
+                    "install-overrides/*",
+                    "baseline-overrides/*",
+                  ],
+                },
+              },
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition",
+                      },
+                      ":iam::",
+                      {
+                        "Ref": "AWS::AccountId",
+                      },
+                      ":root",
+                    ],
+                  ],
+                },
+              },
+              "Resource": {
+                "Fn::GetAtt": [
+                  "RemediationConfigurationBucketF5FA3D12",
+                  "Arn",
+                ],
+              },
+              "Sid": "AllowListBucket",
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+      },
+      "Type": "AWS::S3::BucketPolicy",
+    },
+    "RunbookStackNoRoles": {
+      "DeletionPolicy": "Delete",
+      "DependsOn": [
+        "PlaybookSelectionValidatorValidation1A2A95E6",
+      ],
+      "Properties": {
+        "Parameters": {
+          "Namespace": {
+            "Ref": "Namespace",
+          },
+          "WaitProviderServiceToken": {
+            "Fn::GetAtt": [
+              "WaitProviderFunction3D90ED36",
+              "Arn",
+            ],
+          },
+        },
+        "TemplateURL": {
+          "Fn::Join": [
+            "",
+            [
+              "https://",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "S3Bucket",
+                ],
+              },
+              "-reference.s3.amazonaws.com/",
+              {
+                "Fn::FindInMap": [
+                  "NestedStackFactorySourceCodeA11A36A7",
+                  "General",
+                  "KeyPrefix",
+                ],
+              },
+              "/automated-security-response-remediation-runbooks.template",
+            ],
+          ],
+        },
+      },
+      "Type": "AWS::CloudFormation::Stack",
+      "UpdateReplacePolicy": "Delete",
+    },
+    "S3BucketForRedShiftAuditLogging652E7355": {
+      "Condition": "EnableS3BucketForRedShift4",
+      "DeletionPolicy": "Retain",
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "S3_BUCKET_LOGGING_ENABLED",
+          ],
+        },
+      },
+      "Properties": {
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256",
+              },
+            },
+          ],
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true,
+        },
+        "VersioningConfiguration": {
+          "Status": "Enabled",
+        },
+      },
+      "Type": "AWS::S3::Bucket",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "S3BucketForRedShiftAuditLoggingBucketPolicyAB8BAA40": {
+      "Condition": "EnableS3BucketForRedShift4",
+      "DeletionPolicy": "Retain",
+      "DependsOn": [
+        "S3BucketForRedShiftAuditLogging652E7355",
+      ],
+      "Properties": {
+        "Bucket": {
+          "Ref": "S3BucketForRedShiftAuditLogging652E7355",
+        },
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": [
+                "s3:GetBucketAcl",
+                "s3:PutObject",
+              ],
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "redshift.amazonaws.com",
+              },
+              "Resource": [
+                {
+                  "Fn::GetAtt": [
+                    "S3BucketForRedShiftAuditLogging652E7355",
+                    "Arn",
+                  ],
+                },
+                {
+                  "Fn::Sub": [
+                    "arn:\${AWS::Partition}:s3:::\${BucketName}/*",
+                    {
+                      "BucketName": {
+                        "Ref": "S3BucketForRedShiftAuditLogging652E7355",
+                      },
+                    },
+                  ],
+                },
+              ],
+              "Sid": "Put bucket policy needed for audit logging",
+            },
+            {
+              "Action": "s3:*",
+              "Condition": {
+                "Bool": {
+                  "aws:SecureTransport": "false",
+                },
+              },
+              "Effect": "Deny",
+              "Principal": "*",
+              "Resource": [
+                {
+                  "Fn::GetAtt": [
+                    "S3BucketForRedShiftAuditLogging652E7355",
+                    "Arn",
+                  ],
+                },
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      {
+                        "Fn::GetAtt": [
+                          "S3BucketForRedShiftAuditLogging652E7355",
+                          "Arn",
+                        ],
+                      },
+                      "/*",
+                    ],
+                  ],
+                },
+              ],
+              "Sid": "EnforceSSL",
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+      },
+      "Type": "AWS::S3::BucketPolicy",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "SHARRKeyAliasEBF509D8": {
+      "Properties": {
+        "Description": "KMS Customer Managed Key that will encrypt data for remediations",
+        "Name": "/Solutions/SO9999/CMK_REMEDIATION_ARN",
+        "Type": "String",
+        "Value": {
+          "Fn::GetAtt": [
+            "SHARRRemediationKeyE744743D",
+            "Arn",
+          ],
+        },
+      },
+      "Type": "AWS::SSM::Parameter",
+    },
+    "SHARRMemberVersionEDAB5C42": {
+      "Properties": {
+        "Description": "Version of the AWS Security Hub Automated Response and Remediation solution",
+        "Name": "/Solutions/SO9999/member-version",
+        "Type": "String",
+        "Value": "v9.9.9",
+      },
+      "Type": "AWS::SSM::Parameter",
+    },
+    "SHARRRemediationKeyAlias5531874D": {
+      "Properties": {
+        "AliasName": "alias/SO9999-SHARR-Remediation-Key",
+        "TargetKeyId": {
+          "Fn::GetAtt": [
+            "SHARRRemediationKeyE744743D",
+            "Arn",
+          ],
+        },
+      },
+      "Type": "AWS::KMS::Alias",
+    },
+    "SHARRRemediationKeyE744743D": {
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "EnableKeyRotation": true,
+        "KeyPolicy": {
+          "Statement": [
+            {
+              "Action": [
+                "kms:GenerateDataKey",
+                "kms:GenerateDataKeyPair",
+                "kms:GenerateDataKeyPairWithoutPlaintext",
+                "kms:GenerateDataKeyWithoutPlaintext",
+                "kms:Decrypt",
+                "kms:Encrypt",
+                "kms:ReEncryptFrom",
+                "kms:ReEncryptTo",
+                "kms:DescribeKey",
+                "kms:DescribeCustomKeyStores",
+              ],
+              "Effect": "Allow",
+              "Principal": {
+                "Service": [
+                  "sns.amazonaws.com",
+                  "s3.amazonaws.com",
+                  {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "logs.",
+                        {
+                          "Ref": "AWS::URLSuffix",
+                        },
+                      ],
+                    ],
+                  },
+                  {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "logs.",
+                        {
+                          "Ref": "AWS::Region",
+                        },
+                        ".",
+                        {
+                          "Ref": "AWS::URLSuffix",
+                        },
+                      ],
+                    ],
+                  },
+                  {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "cloudtrail.",
+                        {
+                          "Ref": "AWS::URLSuffix",
+                        },
+                      ],
+                    ],
+                  },
+                  "cloudwatch.amazonaws.com",
+                ],
+              },
+              "Resource": "*",
+            },
+            {
+              "Action": "kms:*",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition",
+                      },
+                      ":iam::",
+                      {
+                        "Ref": "AWS::AccountId",
+                      },
+                      ":root",
+                    ],
+                  ],
+                },
+              },
+              "Resource": "*",
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+      },
+      "Type": "AWS::KMS::Key",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "SSMParameterForS34EncryptionKeyAlias73DD8A98": {
+      "Properties": {
+        "Description": "Parameter to store encryption key alias for the PCI.S3.4/FSBP.S3.4, replace the default value with the KMS Key Alias, other wise the remediation will enable the default AES256 encryption for the bucket.",
+        "Name": "/Solutions/SO9999/afsbp/1.0.0/S3.4/KmsKeyAlias",
+        "Type": "String",
+        "Value": "default-s3-encryption",
+      },
+      "Type": "AWS::SSM::Parameter",
+    },
+    "SSMParameterForS3BucketNameForREDSHIFT441DD36B1": {
+      "Condition": "EnableS3BucketForRedShift4",
+      "DependsOn": [
+        "S3BucketForRedShiftAuditLogging652E7355",
+      ],
+      "Properties": {
+        "Description": "Parameter to store the S3 bucket name for the remediation FSBP.REDSHIFT.4, the default value is bucket-name which has to be updated by the user before using the remediation.",
+        "Name": "/Solutions/SO9999/afsbp/1.0.0/REDSHIFT.4/S3BucketNameForAuditLogging",
+        "Type": "String",
+        "Value": {
+          "Ref": "S3BucketForRedShiftAuditLogging652E7355",
+        },
+      },
+      "Type": "AWS::SSM::Parameter",
+    },
+    "SSMParameterLogGroupName47918519": {
+      "Properties": {
+        "Description": "Parameter to store log group name",
+        "Name": "/Solutions/SO9999/Metrics_LogGroupName",
+        "Type": "String",
+        "Value": {
+          "Ref": "LogGroupName",
+        },
+      },
+      "Type": "AWS::SSM::Parameter",
+    },
+    "WaitProviderFunction3D90ED36": {
+      "DependsOn": [
+        "WaitProviderRole83B0295F",
+      ],
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "LAMBDA_CONCURRENCY_CHECK",
+            "LAMBDA_INSIDE_VPC",
+          ],
+        },
+      },
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Fn::Join": [
+              "",
+              [
+                "sharrbukkit-",
+                {
+                  "Ref": "AWS::Region",
+                },
+              ],
+            ],
+          },
+          "S3Key": my-solution-tmn/v9.9.9/lambda/wait_provider.zip,
+        },
+        "Environment": {
+          "Variables": {
+            "LOG_LEVEL": "INFO",
+          },
+        },
+        "Handler": "wait_provider.lambda_handler",
+        "LoggingConfig": {
+          "LogGroup": {
+            "Ref": "WaitProviderFunctionLogGroup521DCE00",
+          },
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "WaitProviderRole83B0295F",
+            "Arn",
+          ],
+        },
+        "Runtime": "python3.11",
+        "Timeout": 900,
+      },
+      "Type": "AWS::Lambda::Function",
+    },
+    "WaitProviderFunctionLogGroup521DCE00": {
+      "DeletionPolicy": "Retain",
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "CLOUDWATCH_LOG_GROUP_ENCRYPTED",
+          ],
+        },
+      },
+      "Properties": {
+        "RetentionInDays": 3653,
+      },
+      "Type": "AWS::Logs::LogGroup",
+      "UpdateReplacePolicy": "Retain",
+    },
+    "WaitProviderRole83B0295F": {
+      "Metadata": {
+        "guard": {
+          "SuppressedRules": [
+            "IAM_NO_INLINE_POLICY_CHECK",
+            "IAM_POLICYDOCUMENT_NO_WILDCARD_RESOURCE",
+          ],
+        },
+      },
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com",
+              },
+            },
+          ],
+          "Version": "2012-10-17",
+        },
+        "Policies": [
+          {
+            "PolicyDocument": {
+              "Statement": [
+                {
+                  "Action": "cloudwatch:PutMetricData",
+                  "Effect": "Allow",
+                  "Resource": "*",
+                },
+                {
+                  "Action": [
+                    "logs:CreateLogGroup",
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents",
+                  ],
+                  "Effect": "Allow",
+                  "Resource": "*",
+                },
+              ],
+              "Version": "2012-10-17",
+            },
+            "PolicyName": "LambdaPolicy",
+          },
+        ],
+      },
+      "Type": "AWS::IAM::Role",
+    },
+  },
+  "Rules": {
+    "PlaybookSelectionValidatorSelectionRule40554867": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Or": [
+              {
+                "Fn::Equals": [
+                  {
+                    "Ref": "LoadSCMemberStack",
+                  },
+                  "yes",
+                ],
+              },
+              {
+                "Fn::Or": [
+                  {
+                    "Fn::Equals": [
+                      {
+                        "Ref": "LoadAFSBPMemberStack",
+                      },
+                      "yes",
+                    ],
+                  },
+                  {
+                    "Fn::Equals": [
+                      {
+                        "Ref": "LoadCIS120MemberStack",
+                      },
+                      "yes",
+                    ],
+                  },
+                  {
+                    "Fn::Equals": [
+                      {
+                        "Ref": "LoadCIS140MemberStack",
+                      },
+                      "yes",
+                    ],
+                  },
+                  {
+                    "Fn::Equals": [
+                      {
+                        "Ref": "LoadNIST80053MemberStack",
+                      },
+                      "yes",
+                    ],
+                  },
+                  {
+                    "Fn::Equals": [
+                      {
+                        "Ref": "LoadPCI321MemberStack",
+                      },
+                      "yes",
+                    ],
+                  },
+                  {
+                    "Fn::Equals": [
+                      {
+                        "Ref": "LoadCIS300MemberStack",
+                      },
+                      "yes",
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          "AssertDescription": "Select at least one playbook: the Security Control (SC) playbook when consolidated control findings are turned on in Security Hub, or the security standard playbooks when they are turned off.",
+        },
+      ],
+    },
+  },
+}
+`;

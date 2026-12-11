@@ -1,0 +1,48 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Global Roles Stack 1`] = `
+{
+  "Conditions": {
+    "EncryptedLogGroup": {
+      "Fn::Equals": [
+        {
+          "Ref": "ReuseOrchestratorLogGroup",
+        },
+        "no",
+      ],
+    },
+  },
+  "Description": "test;",
+  "Parameters": {
+    "KmsKeyArn": {
+      "Description": "ARN of the KMS key to use to encrypt log data.",
+      "Type": "String",
+    },
+    "ReuseOrchestratorLogGroup": {
+      "AllowedValues": [
+        "yes",
+        "no",
+      ],
+      "Default": "no",
+      "Description": "Reuse existing Orchestrator Log Group? Choose "yes" if the Orchestrator Log Group still exists from an earlier deployment in this account, otherwise "no". 
+      If you are performing a stack update from an earlier version than v2.3.0 choose "no".",
+      "Type": "String",
+    },
+  },
+  "Resources": {
+    "OrchestratorLogsEncrypted072D6E38": {
+      "Condition": "EncryptedLogGroup",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "KmsKeyId": {
+          "Ref": "KmsKeyArn",
+        },
+        "LogGroupName": "TestLogGroup",
+        "RetentionInDays": 3653,
+      },
+      "Type": "AWS::Logs::LogGroup",
+      "UpdateReplacePolicy": "Retain",
+    },
+  },
+}
+`;
